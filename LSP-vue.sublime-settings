@@ -262,6 +262,12 @@
 		"html.hover.references": true,
 		// Enable/disable mirroring cursor on matching HTML tag.
 	},
+	"initializationOptions": {
+		// Style languages (the `lang` of `<style>` blocks, for example `scss`, `less`, `postcss` or `css`) that the
+		// built-in CSS service does not serve. Use it when another language server serves these blocks.
+		// Restart the server to apply a change.
+		"excludeStyleLanguages": [],
+	},
 	// The path to the server binary used to start the language server.
 	// Use `auto` for the package to manage (install/update) the server automatically.
 	// NOTE: Change this instead of directly updating `command` - the `${server_path}` variable is dynamically resolved based on this setting.
