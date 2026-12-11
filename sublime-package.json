@@ -661,6 +661,14 @@
                     //   "markdownDescription": "Configure the languages for which the extension should be activated.",
                     //   "type": "array"
                     // },
+                    "vue.server.excludeStyleLanguages": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "default": [],
+                      "markdownDescription": "Style languages (the `lang` of `<style>` blocks, for example `scss`, `less`, `postcss` or `css`) that the built-in CSS service does not serve. Use it when another language server serves these blocks. For an excluded language, the built-in CSS service gives nothing in those blocks: completion, hover, diagnostics, navigation, rename, links, colors, folding and formatting. Formatting of those blocks is then the job of another tool. `v-bind()` in styles, the links between template classes and style blocks, and Emmet stay."
+                    },
                     "vue.hover.rich": {
                       "type": "boolean",
                       "default": false,
@@ -1076,18 +1084,14 @@
           "/jsconfig.*.json",
         ],
         "schema": {
-          "properties": {
+          "definitions": {
             "vueCompilerOptions": {
               "type": "object",
-              "additionalProperties": false,
               "properties": {
                 "target": {
                   "default": "auto",
                   "enum": [
                     "auto",
-                    2,
-                    2.7,
-                    3,
                     3.3,
                     3.5,
                     3.6,
@@ -1099,70 +1103,20 @@
                   "default": "vue",
                   "markdownDescription": "Specify module name for import regular types."
                 },
-                "globalTypesPath": {
+                "typesRoot": {
                   "type": "string",
-                  "markdownDescription": "Path to the global types file. Manual configuration is required when `node_modules` does not exist in the environment."
-                },
-                "extensions": {
-                  "type": "array",
-                  "default": [
-                    ".vue"
-                  ],
-                  "markdownDescription": "Valid file extensions that should be considered as regular Vue SFC, please note that you should not use this option separately for additional file extensions IDE support, see https://github.com/vuejs/language-tools/tree/master/extensions/vscode/README.md#custom-file-extensions."
-                },
-                "vitePressExtensions": {
-                  "type": "array",
-                  "default": [
-                    ".md"
-                  ],
-                  "markdownDescription": "Valid file extensions that should be considered as regular VitePress SFC."
-                },
-                "petiteVueExtensions": {
-                  "type": "array",
-                  "default": [
-                    ".html"
-                  ],
-                  "markdownDescription": "Valid file extensions that should be considered as regular PetiteVue SFC."
+                  "default": "@vue/content-mapper/types",
+                  "markdownDescription": "Root path for helper type definitions. See: https://github.com/vuejs/language-tools/pull/5872"
                 },
                 "jsxSlots": {
                   "type": "boolean",
                   "default": false,
                   "markdownDescription": "Generate slots type for `JSX.ElementChildrenAttribute`."
                 },
-                "strictTemplates": {
-                  "type": "boolean",
-                  "default": false,
-                  "markdownDescription": "Strict props, component type-checking in templates."
-                },
-                "strictVModel": {
-                  "type": "boolean",
-                  "default": false,
-                  "markdownDescription": "Strict type constraints of `v-model`. If not set, uses the 'strictTemplates' value."
-                },
                 "strictCssModules": {
                   "type": "boolean",
                   "default": false,
                   "markdownDescription": "Strict type checking of CSS modules."
-                },
-                "checkUnknownProps": {
-                  "type": "boolean",
-                  "default": false,
-                  "markdownDescription": "Check unknown props. If not set, uses the 'strictTemplates' value."
-                },
-                "checkUnknownEvents": {
-                  "type": "boolean",
-                  "default": false,
-                  "markdownDescription": "Check unknown events. If not set, uses the 'strictTemplates' value."
-                },
-                "checkUnknownDirectives": {
-                  "type": "boolean",
-                  "default": false,
-                  "markdownDescription": "Check unknown directives. If not set, uses the 'strictTemplates' value."
-                },
-                "checkUnknownComponents": {
-                  "type": "boolean",
-                  "default": false,
-                  "markdownDescription": "Check unknown components. If not set, uses the 'strictTemplates' value."
                 },
                 "inferComponentDollarEl": {
                   "type": "boolean",
@@ -1194,15 +1148,15 @@
                   "default": false,
                   "markdownDescription": "Infer `$slots` type in the template and the return type of `useSlots`."
                 },
-                "skipTemplateCodegen": {
+                "vapor": {
                   "type": "boolean",
                   "default": false,
-                  "markdownDescription": "https://github.com/vuejs/language-tools/issues/577"
+                  "markdownDescription": "Enable Vapor mode for all Vue SFCs."
                 },
-                "resolveStyleImports": {
+                "checkRequiredFallthroughAttributes": {
                   "type": "boolean",
                   "default": false,
-                  "markdownDescription": "Enable to generate type imports for external CSS files by `<style src=\"...\">` or `@import \"...\"`.\n\nSee: https://github.com/vuejs/language-tools/pull/5136"
+                  "markdownDescription": "Check required fallthrough attributes, in the components that turn on typed fallthrough attributes by the comment `<!-- @fallthroughAttributes true -->` at their top. The inference cannot be turned on for a whole project: it makes type checking slower as the types of a project grow, so it applies only to the components that ask for it."
                 },
                 "resolveStyleClassNames": {
                   "type": [
@@ -1229,8 +1183,10 @@
                 },
                 "dataAttributes": {
                   "type": "array",
-                  "default": [],
-                  "markdownDescription": "A glob matcher array that should always avoid recognized as HTML Attributes and Component props."
+                  "default": [
+                    "data-*"
+                  ],
+                  "markdownDescription": "Attribute patterns allowed on native elements and components. Components still check the types of matching declared props."
                 },
                 "htmlAttributes": {
                   "type": "array",
@@ -1294,23 +1250,92 @@
                 "plugins": {
                   "type": "array",
                   "default": [],
+                  "items": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string",
+                            "markdownDescription": "Name of the plugin module to be required."
+                          }
+                        }
+                      }
+                    ]
+                  },
                   "markdownDescription": "Plugins to be used in the SFC compiler."
                 },
-                "experimentalModelPropName": {
+                "vModelPropName": {
                   "type": "object",
-                  "default": {
-                    "": {
-                      "input": true
-                    },
-                    "value": {
-                      "input": {
-                        "type": "text"
+                  "default": {},
+                  "additionalProperties": {
+                    "anyOf": [
+                      {
+                        "type": "string"
                       },
-                      "textarea": true,
-                      "select": true
-                    }
+                      {
+                        "const": false
+                      }
+                    ]
                   },
-                  "markdownDescription": "https://github.com/vuejs/language-tools/issues/1969"
+                  "markdownDescription": "Prop that a `v-model` without an argument binds, keyed by tag, or `false` to bind none and only check the expression on its own. Tags match in any casing (`MyInput` and `my-input` are the same), and entries are merged over the built-in rules, then overridden per file by an SFC root comment such as `<!-- @vModelPropName { \"my-input\": false } -->`.\n\nBuilt-in rules follow `@vue/compiler-dom`: `<textarea>`, `<select>` and text-like `<input>`s bind `value`; checkbox, radio, file and dynamic `:type` `<input>`s bind none; components bind `modelValue`. An entry of a native tag such as `textarea` does not apply to a component of the same name.\n\nCustom elements need an entry, e.g. `{ \"my-input\": \"value\", \"my-switch\": \"checked\" }`: `v-model` then checks the expression against that prop and checks writing the prop's type back to it, instead of listening to `update:modelValue`."
+                }
+              }
+            },
+            "contentMapperOptions": {
+              "type": "object",
+              "properties": {
+                "languageFeatures": {
+                  "type": "boolean",
+                  "default": true,
+                  "markdownDescription": "Include static language-feature capabilities in source mappings. Set to `false` for CLI-only projects to reduce mapping work while preserving diagnostic spans."
+                },
+                "format": {
+                  "enum": [
+                    "sfc",
+                    "vitepress",
+                    "petite-vue"
+                  ],
+                  "default": "sfc",
+                  "markdownDescription": "How this entry's files are parsed, regardless of their extension: `sfc` for Vue single-file components, `vitepress` for VitePress markdown, `petite-vue` for petite-vue HTML pages."
+                }
+              },
+              "allOf": [
+                {
+                  "$ref": "#/definitions/vueCompilerOptions"
+                }
+              ]
+            }
+          },
+          "properties": {
+            "vueCompilerOptions": {
+              "$ref": "#/definitions/vueCompilerOptions",
+              "deprecationMessage": "Deprecated: configure Vue options under contentMappers[].options instead."
+            },
+            "contentMappers": {
+              "type": "array",
+              "items": {
+                "if": {
+                  "required": [
+                    "package"
+                  ],
+                  "properties": {
+                    "package": {
+                      "enum": [
+                        "@vue/content-mapper"
+                      ]
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "options": {
+                      "$ref": "#/definitions/contentMapperOptions"
+                    }
+                  }
                 }
               }
             }
