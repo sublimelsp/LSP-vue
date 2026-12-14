@@ -94,7 +94,15 @@ class LspVuePlugin(LspPlugin):
             return
         seq, command_name, command_params = params[0]
         # some commands pass an object while other pass an array.
-        filepath = command_params['file'] if isinstance(command_params, dict) else command_params[0]
+        if isinstance(command_params, dict):
+            filepath = command_params['file']
+        elif command_params and isinstance(command_params[0], dict):
+            data = command_params[0]
+            auto_import = data.get('__vue__autoImport') or data.get('__vue__autoImportSuggestions') or {}
+            filepath = auto_import.get('fileName', '')
+        else:
+            filepath = command_params[0]
+
         session = manager.get_session('LSP-typescript', filepath)
         if not session:
             print('[LSP-vue] LSP-typescript not found or has not loaded the Vue Plugin. Try restarting ST.')
