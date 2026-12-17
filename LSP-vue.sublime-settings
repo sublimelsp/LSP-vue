@@ -170,9 +170,8 @@
 		"typescript.inlayHints.variableTypes.suppressWhenTypeMatchesName.enabled": true,
 
 		// --- JavaScript completions ---
-		// Enable/disable auto import suggestions. Disabled by default due to UI freezes that large
-		// completion responses cause.
-		"javascript.suggest.autoImports": false,
+		// Enable/disable auto import suggestions.
+		"javascript.suggest.autoImports": true,
 		// Enable/disable snippet completions for class members.
 		"javascript.suggest.classMemberSnippets.enabled": true,
 		// Complete functions with their parameter signature.
@@ -191,9 +190,8 @@
 		"javascript.suggest.objectLiteralMethodSnippets.enabled": true,
 
 		// --- TypeScript completions ---
-		// Enable/disable auto import suggestions. Disabled by default due to UI freezes that large
-		// completion responses cause.
-		"typescript.suggest.autoImports": false,
+		// Enable/disable auto import suggestions.
+		"typescript.suggest.autoImports": true,
 		// Enable/disable snippet completions for class members.
 		"typescript.suggest.classMemberSnippets.enabled": true,
 		// Complete functions with their parameter signature.

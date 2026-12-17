@@ -234,8 +234,8 @@
                       "default": true
                     },
                     "javascript.suggest.autoImports": {
-                      "default": false,
-                      "description": "Enable/disable auto import suggestions. Disabled by default due to UI freezes that large completion responses cause.",
+                      "default": true,
+                      "description": "Enable/disable auto import suggestions.",
                       "type": "boolean"
                     },
                     "javascript.suggest.classMemberSnippets.enabled": {
@@ -274,8 +274,8 @@
                       "type": "boolean"
                     },
                     "typescript.suggest.autoImports": {
-                      "default": false,
-                      "description": "Enable/disable auto import suggestions. Disabled by default due to UI freezes that large completion responses cause.",
+                      "default": true,
+                      "description": "Enable/disable auto import suggestions.",
                       "type": "boolean"
                     },
                     "typescript.suggest.classMemberSnippets.enabled": {

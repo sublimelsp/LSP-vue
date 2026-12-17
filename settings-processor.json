@@ -137,8 +137,8 @@
                     "title": "JavaScript completions",
                     "properties": {
                         "javascript.suggest.autoImports": {
-                            "default": false,
-                            "description": "Enable/disable auto import suggestions. Disabled by default due to UI freezes that large completion responses cause.",
+                            "default": true,
+                            "description": "Enable/disable auto import suggestions.",
                             "type": "boolean"
                         },
                         "javascript.suggest.classMemberSnippets.enabled": {
@@ -182,8 +182,8 @@
                     "title": "TypeScript completions",
                     "properties": {
                         "typescript.suggest.autoImports": {
-                            "default": false,
-                            "description": "Enable/disable auto import suggestions. Disabled by default due to UI freezes that large completion responses cause.",
+                            "default": true,
+                            "description": "Enable/disable auto import suggestions.",
                             "type": "boolean"
                         },
                         "typescript.suggest.classMemberSnippets.enabled": {
