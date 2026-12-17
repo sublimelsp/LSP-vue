@@ -1,37 +1,44 @@
 {
 	"settings": {
-		// Enable formatting for `<script>` block.
-		"vue.format.script.enabled": true,
-		// Initial indent for `<script>` block.
-		"vue.format.script.initialIndent": false,
-		// Enable formatting for `<style>` block.
-		"vue.format.style.enabled": true,
-		// Initial indent for `<style>` block.
-		"vue.format.style.initialIndent": false,
-		// Enable formatting for `<template>` block.
-		"vue.format.template.enabled": true,
-		// Initial indent for `<template>` block.
-		"vue.format.template.initialIndent": true,
-		// Wrap attributes.
-		// possible values: "auto", "force", "force-aligned", "force-expand-multiline", "aligned-multiple", "preserve", "preserve-aligned"
-		"vue.format.wrapAttributes": "auto",
+		// --- Vue ---
+		// Style languages (the `lang` of `<style>` blocks, for example `scss`, `less`, `postcss` or `css`)
+		// that the built-in CSS service does not serve. Use it when another language server serves these
+		// blocks. For an excluded language, the built-in CSS service gives nothing in those blocks:
+		// completion, hover, diagnostics, navigation, rename, links, colors, folding and formatting.
+		// Formatting of those blocks is then the job of another tool. `v-bind()` in styles, the links
+		// between template classes and style blocks, and Emmet stay.
+		"vue.server.excludeStyleLanguages": [],
+		// (Experimental) Enable rich hover for Vue components using type information (show props, events,
+		// slots, exposed in table format).
+		"vue.hover.rich": false,
+		// Preferred component name case.
+		"vue.suggest.componentNameCasing": "preferPascalCase",
+		// Preferred attr name case.
+		"vue.suggest.propNameCasing": "preferKebabCase",
+		// Auto add `const props = ` before `defineProps` when selecting the completion item `props`. (also
+		// `emit` and `slots`)
+		"vue.suggest.defineAssignment": true,
 		// Show inlay hints for destructured props:
+		//
 		// ```ts
 		// watch(() => /* props. */foo, () => { ... });
 		// ```
 		"vue.inlayHints.destructuredProps": false,
-		// Show inlay hints for event argument in inline handlers:
-		// ```html
-		// <Comp @foo="/* $event => */console.log($event)" />
-		// ```
-		"vue.inlayHints.inlineHandlerLeading": false,
 		// Show inlay hints for missing required props:
+		//
 		// ```html
 		// <Comp />
 		// <!-- ^ foo! -->
 		// ```
 		"vue.inlayHints.missingProps": false,
+		// Show inlay hints for event argument in inline handlers:
+		//
+		// ```html
+		// <Comp @foo="/* $event => */console.log($event)" />
+		// ```
+		"vue.inlayHints.inlineHandlerLeading": false,
 		// Show inlay hints for component options wrapper for type support:
+		//
 		// ```vue
 		// <script lang="ts">
 		// export default /* (await import('vue')).defineComponent( */{}/* ) */;
@@ -39,72 +46,196 @@
 		// ```
 		"vue.inlayHints.optionsWrapper": false,
 		// Show inlay hints for v-bind shorthand:
+		//
 		// ```html
 		// <Comp :foo />
 		//      <!-- ^ ="foo" -->
 		// ```
 		"vue.inlayHints.vBindShorthand": false,
-		// (Experimental) Enable rich hover for Vue components using type information
-		// (show props, events, slots, exposed in table format).
-		"vue.hover.rich": false,
-		// Preferred component name case.
-		// possible values: "preferKebabCase", "preferPascalCase", "alwaysKebabCase", "alwaysPascalCase"
-		"vue.suggest.componentNameCasing": "preferPascalCase",
-		// Auto add `const props = ` before `defineProps` when selecting the completion item
-		// `props`. (also `emit` and `slots`)
-		"vue.suggest.defineAssignment": true,
-		// Preferred attr name case.
-		// possible values: "preferKebabCase", "preferCamelCase", "alwaysKebabCase", "alwaysCamelCase"
-		"vue.suggest.propNameCasing": "preferKebabCase",
-		// javascript inlay hint
+		// Initial indent for `<template>` block.
+		"vue.format.template.initialIndent": true,
+		// Initial indent for `<script>` block.
+		"vue.format.script.initialIndent": false,
+		// Initial indent for `<style>` block.
+		"vue.format.style.initialIndent": false,
+		// Enable formatting for `<script>` block.
+		"vue.format.script.enabled": true,
+		// Enable formatting for `<template>` block.
+		"vue.format.template.enabled": true,
+		// Enable formatting for `<style>` block.
+		"vue.format.style.enabled": true,
+		// Wrap attributes.
+		"vue.format.wrapAttributes": "auto",
+
+		// --- JavaScript inlay hints ---
+		// Enable/disable inlay hints for member values in enum declarations:
+		//
+		//  ```typescript
+		//  enum MyValue {
+		//    A /* = 0 */;
+		//    B /* = 1 */;
+		//  }
+		//  ```
+		//
+		//  Require TypeScript 4.4+.
 		"javascript.inlayHints.enumMemberValues.enabled": false,
+		// Enable/disable inlay hints for implicit return types on function signatures:
+		//
+		//  ```typescript
+		//  function foo() /* :number */ {
+		//    return Date.now();
+		//  }
+		//  ```
+		//  Require TypeScript 4.4+.
 		"javascript.inlayHints.functionLikeReturnTypes.enabled": false,
+		// all - Enable parameter name hints for literal and non-literal arguments.
+		// literals - Enable parameter name hints only for literal arguments.
+		// none - Disable parameter name hints.
 		"javascript.inlayHints.parameterNames.enabled": "none",
 		"javascript.inlayHints.parameterNames.suppressWhenArgumentMatchesName": true,
+		// Enable/disable inlay hints for parameter names:
+		//
+		//  ```typescript
+		//  parseInt(/* str: */ '123', /* radix: */ 8)
+		//  ```
+		//  Require TypeScript 4.4+.
 		"javascript.inlayHints.parameterTypes.enabled": false,
+		// Enable/disable inlay hints for implicit types on property declarations:
+		//
+		//  ```typescript
+		//  class Foo {
+		//    prop /* :number */ = Date.now;
+		//  }
+		//  ```
+		//  Require TypeScript 4.4+.
 		"javascript.inlayHints.propertyDeclarationTypes.enabled": false,
+		// Enable/disable inlay hints for implicit variable types:
+		//
+		//  ```typescript
+		//  const foo /* :number */ = Date.now();
+		//  ```
+		//  Require TypeScript 4.4+.
 		"javascript.inlayHints.variableTypes.enabled": false,
 		"javascript.inlayHints.variableTypes.suppressWhenTypeMatchesName.enabled": true,
-		// typescript inlay hint
+
+		// --- TypeScript inlay hints ---
+		// Enable/disable inlay hints for member values in enum declarations:
+		//
+		//  ```typescript
+		//  enum MyValue {
+		//    A /* = 0 */;
+		//    B /* = 1 */;
+		//  }
+		//  ```
+		//
+		//  Require TypeScript 4.4+.
 		"typescript.inlayHints.enumMemberValues.enabled": false,
+		// Enable/disable inlay hints for implicit return types on function signatures:
+		//
+		//  ```typescript
+		//  function foo() /* :number */ {
+		//    return Date.now();
+		//  }
+		//  ```
+		//  Require TypeScript 4.4+.
 		"typescript.inlayHints.functionLikeReturnTypes.enabled": false,
+		// all - Enable parameter name hints for literal and non-literal arguments.
+		// literals - Enable parameter name hints only for literal arguments.
+		// none - Disable parameter name hints.
 		"typescript.inlayHints.parameterNames.enabled": "none",
 		"typescript.inlayHints.parameterNames.suppressWhenArgumentMatchesName": true,
+		// Enable/disable inlay hints for parameter names:
+		//
+		//  ```typescript
+		//  parseInt(/* str: */ '123', /* radix: */ 8)
+		//  ```
+		//  Require TypeScript 4.4+.
 		"typescript.inlayHints.parameterTypes.enabled": false,
+		// Enable/disable inlay hints for implicit types on property declarations:
+		//
+		//  ```typescript
+		//  class Foo {
+		//    prop /* :number */ = Date.now;
+		//  }
+		//  ```
+		//  Require TypeScript 4.4+.
 		"typescript.inlayHints.propertyDeclarationTypes.enabled": false,
+		// Enable/disable inlay hints for implicit variable types:
+		//
+		//  ```typescript
+		//  const foo /* :number */ = Date.now();
+		//  ```
+		//  Require TypeScript 4.4+.
 		"typescript.inlayHints.variableTypes.enabled": false,
 		"typescript.inlayHints.variableTypes.suppressWhenTypeMatchesName.enabled": true,
-		// javascript completions
-		"javascript.suggest.autoImports": false, // Disabled by default due to UI freezes that large completion responses cause.
+
+		// --- JavaScript completions ---
+		// Enable/disable auto import suggestions.
+		"javascript.suggest.autoImports": true,
+		// Enable/disable snippet completions for class members.
 		"javascript.suggest.classMemberSnippets.enabled": true,
+		// Complete functions with their parameter signature.
 		"javascript.suggest.completeFunctionCalls": false,
+		// Enable/disable showing completions on potentially undefined values that insert an optional chain
+		// call. Requires strict null checks to be enabled.
 		"javascript.suggest.includeAutomaticOptionalChainCompletions": true,
+		// Enable/disable auto-import-style completions on partially-typed import statements.
 		"javascript.suggest.includeCompletionsForImportStatements": true,
+		// Enable/disable snippet completions from TS Server.
 		"javascript.suggest.includeCompletionsWithSnippetText": true,
+		// Enable/disable generating `@returns` annotations for JSDoc templates.
 		"javascript.suggest.jsdoc.generateReturns": true,
+		// Enable/disable snippet completions for methods in object literals. Requires using TypeScript 4.7+
+		// in the workspace.
 		"javascript.suggest.objectLiteralMethodSnippets.enabled": true,
-		// typescript completions
-		"typescript.suggest.autoImports": false, // Disabled by default due to UI freezes that large completion responses cause.
+
+		// --- TypeScript completions ---
+		// Enable/disable auto import suggestions.
+		"typescript.suggest.autoImports": true,
+		// Enable/disable snippet completions for class members.
 		"typescript.suggest.classMemberSnippets.enabled": true,
+		// Complete functions with their parameter signature.
 		"typescript.suggest.completeFunctionCalls": false,
+		// Enable/disable showing completions on potentially undefined values that insert an optional chain
+		// call. Requires strict null checks to be enabled.
 		"typescript.suggest.includeAutomaticOptionalChainCompletions": true,
+		// Enable/disable auto-import-style completions on partially-typed import statements.
 		"typescript.suggest.includeCompletionsForImportStatements": true,
+		// Enable/disable snippet completions from TS Server.
 		"typescript.suggest.includeCompletionsWithSnippetText": true,
+		// Enable/disable generating `@returns` annotations for JSDoc templates.
 		"typescript.suggest.jsdoc.generateReturns": true,
+		// Enable/disable snippet completions for methods in object literals. Requires using TypeScript 4.7+
+		// in the workspace.
 		"typescript.suggest.objectLiteralMethodSnippets.enabled": true,
-		// Other javascript options
+
+		// --- Other JavaScript options ---
+		// Preferred quote style to use for Quick Fixes.
 		"javascript.preferences.quoteStyle": "auto",
+		// Preferred path style for auto imports.
 		"javascript.preferences.importModuleSpecifier": "shortest",
+		// Preferred path ending for auto imports.
 		"javascript.preferences.importModuleSpecifierEnding": "auto",
+		// Preferred style for JSX attribute completions.
 		"javascript.preferences.jsxAttributeCompletionStyle": "auto",
+		// Specify glob patterns of files to exclude from auto imports. Requires using TypeScript 4.8 or
+		// newer in the workspace.
 		"javascript.preferences.autoImportFileExcludePatterns": [],
-		// Other typescript options
+
+		// --- Other TypeScript options ---
+		// Preferred quote style to use for Quick Fixes.
 		"typescript.preferences.quoteStyle": "auto",
+		// Preferred path style for auto imports.
 		"typescript.preferences.importModuleSpecifier": "shortest",
+		// Preferred path ending for auto imports.
 		"typescript.preferences.importModuleSpecifierEnding": "auto",
+		// Preferred style for JSX attribute completions.
 		"typescript.preferences.jsxAttributeCompletionStyle": "auto",
+		// Specify glob patterns of files to exclude from auto imports. Requires using TypeScript 4.8 or
+		// newer in the workspace.
 		"typescript.preferences.autoImportFileExcludePatterns": [],
-		// --- Emmet plugin settings (autocompletion within template blocks). ---
+
+		// --- Emmet plugin settings (autocompletion within template blocks) ---
 		// An array of languages where Emmet abbreviations should not be expanded.
 		"emmet.excludeLanguages": [
 			"markdown"
@@ -115,37 +246,38 @@
 		// emmet.showExpandedAbbreviation is set to `"never"`.
 		"emmet.showAbbreviationSuggestions": true,
 		// Shows expanded Emmet abbreviations as suggestions.
-		// The option `"inMarkupAndStylesheetFilesOnly"` applies to html, haml, jade, slim, xml,
-		// xsl, css, scss, sass, less and stylus.
+		// The option `"inMarkupAndStylesheetFilesOnly"` applies to html, haml, jade, slim, xml, xsl, css,
+		// scss, sass, less and stylus.
 		// The option `"always"` applies to all parts of the file regardless of markup/css.
-		// possible values: "never", "always", "inMarkupAndStylesheetFilesOnly"
 		"emmet.showExpandedAbbreviation": "always",
-		// If `true`, then Emmet suggestions will show up as snippets allowing you to order them as
-		// per `#editor.snippetSuggestions#` setting.
+		// If `true`, then Emmet suggestions will show up as snippets allowing you to order them as per
+		// `#editor.snippetSuggestions#` setting.
 		"emmet.showSuggestionsAsSnippets": false,
 		// Define profile for specified syntax or use your own profile with specific rules.
 		"emmet.syntaxProfiles": {},
 		// Variables to be used in Emmet snippets.
 		"emmet.variables": {},
+
 		// --- CSS plugin settings ---
 		// Insert semicolon at end of line when completing CSS properties.
 		"css.completion.completePropertyWithSemicolon": true,
-		// By default, VS Code triggers property value completion after selecting a CSS property.
-		// Use this setting to disable this behavior.
+		// By default, VS Code triggers property value completion after selecting a CSS property. Use this
+		// setting to disable this behavior.
 		"css.completion.triggerPropertyValueCompletion": true,
-		// A list of relative file paths pointing to JSON files following the custom data format
-		// (https://github.com/microsoft/vscode-css-languageservice/blob/master/docs/customData.md).
-		// Loads custom data to enhance its CSS support for the custom CSS properties, at directives, pseudo classes
-		// and pseudo elements you specify in the JSON files.
+		// A list of relative file paths pointing to JSON files following the [custom data
+		// format](https://github.com/microsoft/vscode-css-languageservice/blob/master/docs/customData.md).
+		//
+		// Loads custom data to enhance its CSS support for the custom CSS properties, at directives, pseudo
+		// classes and pseudo elements you specify in the JSON files.
+		//
 		// The file paths are relative to workspace and only workspace folder settings are considered.
 		"css.customData": [],
 		// Put braces on the same line as rules (`collapse`) or put braces on own line (`expand`).
-		// possible values: "collapse", "expand"
 		"css.format.braceStyle": "collapse",
 		// Enable/disable default CSS formatter.
 		"css.format.enable": true,
-		// Maximum number of line breaks to be preserved in one chunk, when
-		// `#css.format.preserveNewLines#` is enabled.
+		// Maximum number of line breaks to be preserved in one chunk, when `#css.format.preserveNewLines#`
+		// is enabled.
 		"css.format.maxPreserveNewLines": null,
 		// Separate rulesets by a blank line.
 		"css.format.newlineBetweenRules": true,
@@ -161,16 +293,15 @@
 		"css.hover.references": true,
 		// Insert semicolon at end of line when completing CSS properties.
 		"less.completion.completePropertyWithSemicolon": true,
-		// By default, VS Code triggers property value completion after selecting a CSS property.
-		// Use this setting to disable this behavior.
+		// By default, VS Code triggers property value completion after selecting a CSS property. Use this
+		// setting to disable this behavior.
 		"less.completion.triggerPropertyValueCompletion": true,
 		// Put braces on the same line as rules (`collapse`) or put braces on own line (`expand`).
-		// possible values: "collapse", "expand"
 		"less.format.braceStyle": "collapse",
 		// Enable/disable default LESS formatter.
 		"less.format.enable": true,
-		// Maximum number of line breaks to be preserved in one chunk, when
-		// `#less.format.preserveNewLines#` is enabled.
+		// Maximum number of line breaks to be preserved in one chunk, when `#less.format.preserveNewLines#`
+		// is enabled.
 		"less.format.maxPreserveNewLines": null,
 		// Separate rulesets by a blank line.
 		"less.format.newlineBetweenRules": true,
@@ -186,16 +317,15 @@
 		"less.hover.references": true,
 		// Insert semicolon at end of line when completing CSS properties.
 		"scss.completion.completePropertyWithSemicolon": true,
-		// By default, VS Code triggers property value completion after selecting a CSS property.
-		// Use this setting to disable this behavior.
+		// By default, VS Code triggers property value completion after selecting a CSS property. Use this
+		// setting to disable this behavior.
 		"scss.completion.triggerPropertyValueCompletion": true,
 		// Put braces on the same line as rules (`collapse`) or put braces on own line (`expand`).
-		// possible values: "collapse", "expand"
 		"scss.format.braceStyle": "collapse",
 		// Enable/disable default SCSS formatter.
 		"scss.format.enable": true,
-		// Maximum number of line breaks to be preserved in one chunk, when
-		// `#scss.format.preserveNewLines#` is enabled.
+		// Maximum number of line breaks to be preserved in one chunk, when `#scss.format.preserveNewLines#`
+		// is enabled.
 		"scss.format.maxPreserveNewLines": null,
 		// Separate rulesets by a blank line.
 		"scss.format.newlineBetweenRules": true,
@@ -209,28 +339,30 @@
 		"scss.hover.documentation": true,
 		// Show references to MDN in SCSS hovers.
 		"scss.hover.references": true,
+
 		// --- HTML plugin settings ---
 		// Enable/disable autoclosing of HTML tags.
 		"html.autoClosingTags": true,
-		// Enable/disable auto creation of quotes for HTML attribute assignment. The type of quotes
-		// can be configured by `#html.completion.attributeDefaultValue#`.
+		// Enable/disable auto creation of quotes for HTML attribute assignment. The type of quotes can be
+		// configured by `#html.completion.attributeDefaultValue#`.
 		"html.autoCreateQuotes": true,
 		// Controls the default value for attributes when completion is accepted.
-		// possible values: "doublequotes", "singlequotes", "empty"
 		"html.completion.attributeDefaultValue": "doublequotes",
-		// A list of relative file paths pointing to JSON files following the custom data format
-		// (https://github.com/microsoft/vscode-html-languageservice/blob/master/docs/customData.md).
-		// Loads custom data enhance HTML support for the custom HTML tags, attributes and attribute values you specify
-		// in the JSON files.
+		// A list of relative file paths pointing to JSON files following the [custom data
+		// format](https://github.com/microsoft/vscode-html-languageservice/blob/master/docs/customData.md).
+		//
+		// Loads custom data to enhance its HTML support for the custom HTML tags, attributes and attribute
+		// values you specify in the JSON files.
+		//
 		// The file paths are relative to workspace and only workspace folder settings are considered.
 		"html.customData": [],
-		// List of tags, comma separated, where the content shouldn't be reformatted. `null`
-		// defaults to the `pre` tag.
+		// List of tags, comma separated, where the content shouldn't be reformatted. `null` defaults to the
+		// `pre` tag.
 		"html.format.contentUnformatted": "pre,code,textarea",
 		// Enable/disable default HTML formatter.
 		"html.format.enable": true,
-		// List of tags, comma separated, that should have an extra newline before them. `null`
-		// defaults to `"head, body, /html"`.
+		// List of tags, comma separated, that should have an extra newline before them. `null` defaults to
+		// `"head, body, /html"`.
 		"html.format.extraLiners": "head, body, /html",
 		// Format and indent `{{#foo}}` and `{{/foo}}`.
 		"html.format.indentHandlebars": false,
@@ -238,21 +370,20 @@
 		"html.format.indentInnerHtml": false,
 		// Maximum number of line breaks to be preserved in one chunk. Use `null` for unlimited.
 		"html.format.maxPreserveNewLines": null,
-		// Controls whether existing line breaks before elements should be preserved. Only works
-		// before elements, not inside tags or for text.
+		// Controls whether existing line breaks before elements should be preserved. Only works before
+		// elements, not inside tags or for text.
 		"html.format.preserveNewLines": true,
 		// Honor django, erb, handlebars and php templating language tags.
 		"html.format.templating": false,
-		// List of tags, comma separated, that shouldn't be reformatted. `null` defaults to all tags
-		// listed at https://www.w3.org/TR/html5/dom.html#phrasing-content.
+		// List of tags, comma separated, that shouldn't be reformatted. `null` defaults to all tags listed
+		// at https://www.w3.org/TR/html5/dom.html#phrasing-content.
 		"html.format.unformatted": "wbr",
 		// Keep text content together between this string.
 		"html.format.unformattedContentDelimiter": "",
 		// Wrap attributes.
-		// possible values: "auto", "force", "force-aligned", "force-expand-multiline", "aligned-multiple", "preserve", "preserve-aligned"
 		"html.format.wrapAttributes": "auto",
-		// Indent wrapped attributes to after N characters. Use `null` to use the default indent
-		// size. Ignored if `#html.format.wrapAttributes#` is set to 'aligned'.
+		// Indent wrapped attributes to after N characters. Use `null` to use the default indent size.
+		// Ignored if `#html.format.wrapAttributes#` is set to 'aligned'.
 		"html.format.wrapAttributesIndentSize": null,
 		// Maximum amount of characters per line (0 = disable).
 		"html.format.wrapLineLength": 120,
@@ -260,7 +391,6 @@
 		"html.hover.documentation": true,
 		// Show references to MDN in hover.
 		"html.hover.references": true,
-		// Enable/disable mirroring cursor on matching HTML tag.
 	},
 	// The path to the server binary used to start the language server.
 	// Use `auto` for the package to manage (install/update) the server automatically.

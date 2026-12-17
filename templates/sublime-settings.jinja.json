@@ -1,0 +1,34 @@
+{
+	"settings": {
+		{{ settings | wrap_comments(100) | indent('\t\t') }}
+	},
+	// The path to the server binary used to start the language server.
+	// Use `auto` for the package to manage (install/update) the server automatically.
+	// NOTE: Change this instead of directly updating `command` - the `${server_path}` variable is dynamically resolved based on this setting.
+	// WARNING: Override at your own risk - using a custom binary can cause compatibility issues with server settings.
+	"server_path": "auto",
+	"command": [
+		"${node_bin}",
+		// If you have problem on frequently "Request textDocument/** failed." error, try setting higher memory (MB)
+		// on it. For example 4096 equals 4GB.
+		// "--max-old-space-size=4096",
+		"${server_path}",
+		"--stdio"
+	],
+	"env": {
+		"NODE_ENV": "production",
+	},
+	"selector": "text.html.vue",
+	// Preferred for handling requests in Vue files over LSP-typescript.
+	"priority_selector": "text.html.vue, text.html.vue source.js, text.html.vue source.ts",
+	"disabled_capabilities": {
+		"definitionProvider": true,
+		"referencesProvider": true,
+		"typeDefinitionProvider": true,
+	},
+	"semantic_tokens": {
+		"component": "entity.name.tag.vue",
+		"markdown": "entity.name.tag.vue",
+		"html": "entity.name.tag.vue",
+	}
+}
