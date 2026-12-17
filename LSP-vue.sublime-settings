@@ -44,6 +44,9 @@
 		//      <!-- ^ ="foo" -->
 		// ```
 		"vue.inlayHints.vBindShorthand": false,
+		// Style languages (the `lang` of `<style>` blocks, for example `scss`, `less`, `postcss` or `css`) that the
+		// built-in CSS service does not serve. Use it when another language server serves these blocks.
+		"vue.server.excludeStyleLanguages": [],
 		// (Experimental) Enable rich hover for Vue components using type information
 		// (show props, events, slots, exposed in table format).
 		"vue.hover.rich": false,
