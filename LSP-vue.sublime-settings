@@ -107,6 +107,45 @@
 		"typescript.preferences.importModuleSpecifierEnding": "auto",
 		"typescript.preferences.jsxAttributeCompletionStyle": "auto",
 		"typescript.preferences.autoImportFileExcludePatterns": [],
+		// --- Formatting of script blocks and template expressions, by the TypeScript language server. ---
+		// Enable/disable the default JavaScript and TypeScript formatter.
+		"js/ts.format.enabled": true,
+		// Defines space handling after a comma delimiter.
+		"js/ts.format.insertSpaceAfterCommaDelimiter": true,
+		// Defines space handling after the constructor keyword.
+		"js/ts.format.insertSpaceAfterConstructor": false,
+		// Defines space handling after a semicolon in a for statement.
+		"js/ts.format.insertSpaceAfterSemicolonInForStatements": true,
+		// Defines space handling after a binary operator.
+		"js/ts.format.insertSpaceBeforeAndAfterBinaryOperators": true,
+		// Defines space handling after keywords in a control flow statement.
+		"js/ts.format.insertSpaceAfterKeywordsInControlFlowStatements": true,
+		// Defines space handling after function keyword for anonymous functions.
+		"js/ts.format.insertSpaceAfterFunctionKeywordForAnonymousFunctions": true,
+		// Defines space handling before function argument parentheses.
+		"js/ts.format.insertSpaceBeforeFunctionParenthesis": false,
+		// Defines space handling after opening and before closing non-empty parenthesis.
+		"js/ts.format.insertSpaceAfterOpeningAndBeforeClosingNonemptyParenthesis": false,
+		// Defines space handling after opening and before closing non-empty brackets.
+		"js/ts.format.insertSpaceAfterOpeningAndBeforeClosingNonemptyBrackets": false,
+		// Defines space handling after opening and before closing non-empty braces.
+		"js/ts.format.insertSpaceAfterOpeningAndBeforeClosingNonemptyBraces": true,
+		// Defines space handling after opening and before closing empty braces.
+		"js/ts.format.insertSpaceAfterOpeningAndBeforeClosingEmptyBraces": true,
+		// Defines space handling after opening and before closing template string braces.
+		"js/ts.format.insertSpaceAfterOpeningAndBeforeClosingTemplateStringBraces": false,
+		// Defines space handling after opening and before closing JSX expression braces.
+		"js/ts.format.insertSpaceAfterOpeningAndBeforeClosingJsxExpressionBraces": false,
+		// Defines space handling after type assertions in TypeScript.
+		"js/ts.format.insertSpaceAfterTypeAssertion": false,
+		// Defines whether an open brace is put onto a new line for functions or not.
+		"js/ts.format.placeOpenBraceOnNewLineForFunctions": false,
+		// Defines whether an open brace is put onto a new line for control blocks or not.
+		"js/ts.format.placeOpenBraceOnNewLineForControlBlocks": false,
+		// Defines handling of optional semicolons.
+		"js/ts.format.semicolons": "ignore",
+		// Indent case clauses in switch statements. Requires using TypeScript 5.1+ in the workspace.
+		"js/ts.format.indentSwitchCase": true,
 		// --- Emmet plugin settings (autocompletion within template blocks). ---
 		// An array of languages where Emmet abbreviations should not be expanded.
 		"emmet.excludeLanguages": [
