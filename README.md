@@ -36,7 +36,7 @@ TypeScript 7 type-checks Vue files through the `@vue/content-mapper` package, an
    npm i -D typescript@rc @vue/content-mapper@alpha
    ```
 
-2. Add the content mapper to `tsconfig.json`. Vue compiler options, which were in `vueCompilerOptions` before, go in `options`. From TypeScript 7.1 RC, `extensions` is optional: an entry without it maps `.vue` files. TypeScript 7.1 beta needs it:
+2. Add the content mapper to `tsconfig.json`. Vue compiler options, which were in `vueCompilerOptions` before, go in `options`. `extensions` is optional: an entry without it maps `.vue` files:
 
    ```jsonc
    {
