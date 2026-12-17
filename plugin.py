@@ -24,13 +24,31 @@ class TypescriptTsserverCommandParams(TypedDict):
     file: str
 
 
-TsserverRequestParams = Tuple[Tuple[int, str, Union[TypescriptTsserverCommandParams, List[str]]]]
+TsserverRequestArgs = Union[TypescriptTsserverCommandParams, List[LSPAny]]
+TsserverRequestParams = Tuple[Tuple[int, str, TsserverRequestArgs]]
 
 TYPESCRIPT_PLUGIN_NAME = '@vue/typescript-plugin'
 
 
 def log(message: str) -> None:
     print(f'[{__package__}] {message}')
+
+
+def get_request_file_path(command: str, args: TsserverRequestArgs) -> str | None:
+    """
+    Return the path of the Vue file that a tsserver request of the Vue language server is for.
+
+    The arguments are a tsserver protocol object with `file`, or the arguments of a request of `@vue/typescript-plugin`,
+    which start with the file path, except for `_vue:resolveAutoImportCompletionEntry`. That one only takes the data of
+    the completion item, which has the file path in `__vue__autoImportSuggestions`.
+    """
+    if isinstance(args, dict):
+        return args.get('file')
+    first_arg = args[0] if args else None
+    if command == '_vue:resolveAutoImportCompletionEntry':
+        suggestions = first_arg.get('__vue__autoImportSuggestions') if isinstance(first_arg, dict) else None
+        return suggestions.get('fileName') if isinstance(suggestions, dict) else None
+    return first_arg if isinstance(first_arg, str) else None
 
 
 def find_node_modules_with(path: Path, package_name: str) -> Path | None:
@@ -93,8 +111,11 @@ class LspVuePlugin(LspPlugin):
         if not manager:
             return
         seq, command_name, command_params = params[0]
-        # some commands pass an object while other pass an array.
-        filepath = command_params['file'] if isinstance(command_params, dict) else command_params[0]
+        # The server waits for a response to every request, so one is sent also when the request can't be forwarded.
+        if not (filepath := get_request_file_path(command_name, command_params)):
+            log(f'Unexpected arguments of the "{command_name}" request; its Vue file is unknown.')
+            self._on_execute_command_response(seq, {'body': None})
+            return
         session = manager.get_session('LSP-typescript', filepath)
         if not session:
             print('[LSP-vue] LSP-typescript not found or has not loaded the Vue Plugin. Try restarting ST.')
