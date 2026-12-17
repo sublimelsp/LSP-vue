@@ -14,3 +14,14 @@ jobs:
       version_transform: 'v{}'
     secrets:
       SUBLIMELSP_APP_PRIVATE_KEY: ${{ secrets.SUBLIMELSP_APP_PRIVATE_KEY }}
+
+  # The settings are written by hand (no `render_templates`), so the job above passes when upstream settings change.
+  # Fail here so that Renovate doesn't automerge an update whose settings need to be added by hand.
+  require-settings-review:
+    needs: check-new-settings
+    if: needs.check-new-settings.outputs.settings_changed == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "::error::Upstream settings changed, see the settings comment. Add them to the package settings by hand, then merge this PR by hand."
+          exit 1
