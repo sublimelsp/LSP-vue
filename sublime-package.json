@@ -18,6 +18,550 @@
                 "settings": {
                   "additionalProperties": false,
                   "properties": {
+                    "vue.server.excludeStyleLanguages": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "default": [],
+                      "markdownDescription": "Style languages (the `lang` of `<style>` blocks, for example `scss`, `less`, `postcss` or `css`) that the built-in CSS service does not serve. Use it when another language server serves these blocks. For an excluded language, the built-in CSS service gives nothing in those blocks: completion, hover, diagnostics, navigation, rename, links, colors, folding and formatting. Formatting of those blocks is then the job of another tool. `v-bind()` in styles, the links between template classes and style blocks, and Emmet stay."
+                    },
+                    "vue.hover.rich": {
+                      "type": "boolean",
+                      "default": false,
+                      "markdownDescription": "(Experimental) Enable rich hover for Vue components using type information (show props, events, slots, exposed in table format)."
+                    },
+                    "vue.suggest.componentNameCasing": {
+                      "type": "string",
+                      "enum": [
+                        "preferKebabCase",
+                        "preferPascalCase",
+                        "alwaysKebabCase",
+                        "alwaysPascalCase"
+                      ],
+                      "enumDescriptions": [
+                        "Prefer kebab-case (lowercase with hyphens, e.g. my-component)",
+                        "Prefer PascalCase (UpperCamelCase, e.g. MyComponent)",
+                        "Always kebab-case (enforce kebab-case, e.g. my-component)",
+                        "Always PascalCase (enforce PascalCase, e.g. MyComponent)"
+                      ],
+                      "default": "preferPascalCase",
+                      "markdownDescription": "Preferred component name case."
+                    },
+                    "vue.suggest.propNameCasing": {
+                      "type": "string",
+                      "enum": [
+                        "preferKebabCase",
+                        "preferCamelCase",
+                        "alwaysKebabCase",
+                        "alwaysCamelCase"
+                      ],
+                      "enumDescriptions": [
+                        "Prefer kebab-case (lowercase with hyphens, e.g. my-prop)",
+                        "Prefer camelCase (lowerCamelCase, e.g. myProp)",
+                        "Always kebab-case (enforce kebab-case, e.g. my-prop)",
+                        "Always camelCase (enforce camelCase, e.g. myProp)"
+                      ],
+                      "default": "preferKebabCase",
+                      "markdownDescription": "Preferred attr name case."
+                    },
+                    "vue.suggest.defineAssignment": {
+                      "type": "boolean",
+                      "default": true,
+                      "markdownDescription": "Auto add `const props = ` before `defineProps` when selecting the completion item `props`. (also `emit` and `slots`)"
+                    },
+                    "vue.inlayHints.destructuredProps": {
+                      "type": "boolean",
+                      "default": false,
+                      "markdownDescription": "Show inlay hints for destructured props:\n\n```ts\nwatch(() => /* props. */foo, () => { ... });\n```"
+                    },
+                    "vue.inlayHints.missingProps": {
+                      "type": "boolean",
+                      "default": false,
+                      "markdownDescription": "Show inlay hints for missing required props:\n\n```html\n<Comp />\n<!-- ^ foo! -->\n```"
+                    },
+                    "vue.inlayHints.inlineHandlerLeading": {
+                      "type": "boolean",
+                      "default": false,
+                      "markdownDescription": "Show inlay hints for event argument in inline handlers:\n\n```html\n<Comp @foo=\"/* $event => */console.log($event)\" />\n```"
+                    },
+                    "vue.inlayHints.optionsWrapper": {
+                      "type": "boolean",
+                      "default": false,
+                      "markdownDescription": "Show inlay hints for component options wrapper for type support:\n\n```vue\n<script lang=\"ts\">\nexport default /* (await import('vue')).defineComponent( */{}/* ) */;\n</script>\n```"
+                    },
+                    "vue.inlayHints.vBindShorthand": {
+                      "type": "boolean",
+                      "default": false,
+                      "markdownDescription": "Show inlay hints for v-bind shorthand:\n\n```html\n<Comp :foo />\n     <!-- ^ =\"foo\" -->\n```"
+                    },
+                    "vue.format.template.initialIndent": {
+                      "type": "boolean",
+                      "default": true,
+                      "markdownDescription": "Initial indent for `<template>` block."
+                    },
+                    "vue.format.script.initialIndent": {
+                      "type": "boolean",
+                      "default": false,
+                      "markdownDescription": "Initial indent for `<script>` block."
+                    },
+                    "vue.format.style.initialIndent": {
+                      "type": "boolean",
+                      "default": false,
+                      "markdownDescription": "Initial indent for `<style>` block."
+                    },
+                    "vue.format.script.enabled": {
+                      "type": "boolean",
+                      "default": true,
+                      "markdownDescription": "Enable formatting for `<script>` block."
+                    },
+                    "vue.format.template.enabled": {
+                      "type": "boolean",
+                      "default": true,
+                      "markdownDescription": "Enable formatting for `<template>` block."
+                    },
+                    "vue.format.style.enabled": {
+                      "type": "boolean",
+                      "default": true,
+                      "markdownDescription": "Enable formatting for `<style>` block."
+                    },
+                    "vue.format.wrapAttributes": {
+                      "type": "string",
+                      "default": "auto",
+                      "enum": [
+                        "auto",
+                        "force",
+                        "force-aligned",
+                        "force-expand-multiline",
+                        "aligned-multiple",
+                        "preserve",
+                        "preserve-aligned"
+                      ],
+                      "markdownDescription": "Wrap attributes."
+                    },
+                    "javascript.inlayHints.enumMemberValues.enabled": {
+                      "type": "boolean",
+                      "default": false,
+                      "markdownDescription": "Enable/disable inlay hints for member values in enum declarations: \n\n ```typescript\n enum MyValue {\n   A /* = 0 */;\n   B /* = 1 */;\n }\n ```\n \n Require TypeScript 4.4+."
+                    },
+                    "javascript.inlayHints.functionLikeReturnTypes.enabled": {
+                      "type": "boolean",
+                      "default": false,
+                      "markdownDescription": "Enable/disable inlay hints for implicit return types on function signatures:\n\n ```typescript\n function foo() /* :number */ {\n   return Date.now();\n }\n ```\n Require TypeScript 4.4+."
+                    },
+                    "javascript.inlayHints.parameterNames.enabled": {
+                      "enum": [
+                        "all",
+                        "literals",
+                        "none"
+                      ],
+                      "default": "none",
+                      "markdownEnumDescriptions": [
+                        "Enable parameter name hints for literal and non-literal arguments.",
+                        "Enable parameter name hints only for literal arguments.",
+                        "Disable parameter name hints."
+                      ]
+                    },
+                    "javascript.inlayHints.parameterNames.suppressWhenArgumentMatchesName": {
+                      "type": "boolean",
+                      "default": true,
+                      "markdownDescription": ""
+                    },
+                    "javascript.inlayHints.parameterTypes.enabled": {
+                      "type": "boolean",
+                      "default": false,
+                      "markdownDescription": "Enable/disable inlay hints for parameter names: \n\n ```typescript\n parseInt(/* str: */ '123', /* radix: */ 8)\n ```\n Require TypeScript 4.4+."
+                    },
+                    "javascript.inlayHints.propertyDeclarationTypes.enabled": {
+                      "type": "boolean",
+                      "default": false,
+                      "markdownDescription": "Enable/disable inlay hints for implicit types on property declarations: \n\n ```typescript\n class Foo {\n   prop /* :number */ = Date.now;\n }\n ```\n Require TypeScript 4.4+."
+                    },
+                    "javascript.inlayHints.variableTypes.enabled": {
+                      "type": "boolean",
+                      "default": false,
+                      "markdownDescription": "Enable/disable inlay hints for implicit variable types: \n\n ```typescript\n const foo /* :number */ = Date.now();\n ``` \n Require TypeScript 4.4+."
+                    },
+                    "javascript.inlayHints.variableTypes.suppressWhenTypeMatchesName.enabled": {
+                      "type": "boolean",
+                      "default": true
+                    },
+                    "typescript.inlayHints.enumMemberValues.enabled": {
+                      "type": "boolean",
+                      "default": false,
+                      "markdownDescription": "Enable/disable inlay hints for member values in enum declarations: \n\n ```typescript\n enum MyValue {\n   A /* = 0 */;\n   B /* = 1 */;\n }\n ```\n \n Require TypeScript 4.4+."
+                    },
+                    "typescript.inlayHints.functionLikeReturnTypes.enabled": {
+                      "type": "boolean",
+                      "default": false,
+                      "markdownDescription": "Enable/disable inlay hints for implicit return types on function signatures:\n\n ```typescript\n function foo() /* :number */ {\n   return Date.now();\n }\n ```\n Require TypeScript 4.4+."
+                    },
+                    "typescript.inlayHints.parameterNames.enabled": {
+                      "enum": [
+                        "all",
+                        "literals",
+                        "none"
+                      ],
+                      "default": "none",
+                      "markdownEnumDescriptions": [
+                        "Enable parameter name hints for literal and non-literal arguments.",
+                        "Enable parameter name hints only for literal arguments.",
+                        "Disable parameter name hints."
+                      ]
+                    },
+                    "typescript.inlayHints.parameterNames.suppressWhenArgumentMatchesName": {
+                      "type": "boolean",
+                      "default": true,
+                      "markdownDescription": ""
+                    },
+                    "typescript.inlayHints.parameterTypes.enabled": {
+                      "type": "boolean",
+                      "default": false,
+                      "markdownDescription": "Enable/disable inlay hints for parameter names: \n\n ```typescript\n parseInt(/* str: */ '123', /* radix: */ 8)\n ```\n Require TypeScript 4.4+."
+                    },
+                    "typescript.inlayHints.propertyDeclarationTypes.enabled": {
+                      "type": "boolean",
+                      "default": false,
+                      "markdownDescription": "Enable/disable inlay hints for implicit types on property declarations: \n\n ```typescript\n class Foo {\n   prop /* :number */ = Date.now;\n }\n ```\n Require TypeScript 4.4+."
+                    },
+                    "typescript.inlayHints.variableTypes.enabled": {
+                      "type": "boolean",
+                      "default": false,
+                      "markdownDescription": "Enable/disable inlay hints for implicit variable types: \n\n ```typescript\n const foo /* :number */ = Date.now();\n ``` \n Require TypeScript 4.4+."
+                    },
+                    "typescript.inlayHints.variableTypes.suppressWhenTypeMatchesName.enabled": {
+                      "type": "boolean",
+                      "default": true
+                    },
+                    "javascript.suggest.autoImports": {
+                      "default": true,
+                      "description": "Enable/disable auto import suggestions.",
+                      "type": "boolean"
+                    },
+                    "javascript.suggest.classMemberSnippets.enabled": {
+                      "default": true,
+                      "description": "Enable/disable snippet completions for class members.",
+                      "type": "boolean"
+                    },
+                    "javascript.suggest.completeFunctionCalls": {
+                      "default": false,
+                      "description": "Complete functions with their parameter signature.",
+                      "type": "boolean"
+                    },
+                    "javascript.suggest.includeAutomaticOptionalChainCompletions": {
+                      "default": true,
+                      "description": "Enable/disable showing completions on potentially undefined values that insert an optional chain call. Requires strict null checks to be enabled.",
+                      "type": "boolean"
+                    },
+                    "javascript.suggest.includeCompletionsForImportStatements": {
+                      "default": true,
+                      "description": "Enable/disable auto-import-style completions on partially-typed import statements.",
+                      "type": "boolean"
+                    },
+                    "javascript.suggest.includeCompletionsWithSnippetText": {
+                      "default": true,
+                      "description": "Enable/disable snippet completions from TS Server.",
+                      "type": "boolean"
+                    },
+                    "javascript.suggest.jsdoc.generateReturns": {
+                      "default": true,
+                      "markdownDescription": "Enable/disable generating `@returns` annotations for JSDoc templates.",
+                      "type": "boolean"
+                    },
+                    "javascript.suggest.objectLiteralMethodSnippets.enabled": {
+                      "default": true,
+                      "description": "Enable/disable snippet completions for methods in object literals. Requires using TypeScript 4.7+ in the workspace.",
+                      "type": "boolean"
+                    },
+                    "typescript.suggest.autoImports": {
+                      "default": true,
+                      "description": "Enable/disable auto import suggestions.",
+                      "type": "boolean"
+                    },
+                    "typescript.suggest.classMemberSnippets.enabled": {
+                      "default": true,
+                      "description": "Enable/disable snippet completions for class members.",
+                      "type": "boolean"
+                    },
+                    "typescript.suggest.completeFunctionCalls": {
+                      "default": false,
+                      "description": "Complete functions with their parameter signature.",
+                      "type": "boolean"
+                    },
+                    "typescript.suggest.includeAutomaticOptionalChainCompletions": {
+                      "default": true,
+                      "description": "Enable/disable showing completions on potentially undefined values that insert an optional chain call. Requires strict null checks to be enabled.",
+                      "type": "boolean"
+                    },
+                    "typescript.suggest.includeCompletionsForImportStatements": {
+                      "default": true,
+                      "description": "Enable/disable auto-import-style completions on partially-typed import statements.",
+                      "type": "boolean"
+                    },
+                    "typescript.suggest.includeCompletionsWithSnippetText": {
+                      "default": true,
+                      "description": "Enable/disable snippet completions from TS Server.",
+                      "type": "boolean"
+                    },
+                    "typescript.suggest.jsdoc.generateReturns": {
+                      "default": true,
+                      "markdownDescription": "Enable/disable generating `@returns` annotations for JSDoc templates.",
+                      "type": "boolean"
+                    },
+                    "typescript.suggest.objectLiteralMethodSnippets.enabled": {
+                      "default": true,
+                      "description": "Enable/disable snippet completions for methods in object literals. Requires using TypeScript 4.7+ in the workspace.",
+                      "type": "boolean"
+                    },
+                    "javascript.preferences.quoteStyle": {
+                      "default": "auto",
+                      "enum": [
+                        "auto",
+                        "single",
+                        "double"
+                      ],
+                      "markdownDescription": "Preferred quote style to use for Quick Fixes.",
+                      "markdownEnumDescriptions": [
+                        "Infer quote type from existing code",
+                        "Always use single quotes: `'`",
+                        "Always use double quotes: `\"`"
+                      ],
+                      "type": "string"
+                    },
+                    "javascript.preferences.importModuleSpecifier": {
+                      "default": "shortest",
+                      "description": "Preferred path style for auto imports.",
+                      "enum": [
+                        "shortest",
+                        "relative",
+                        "non-relative",
+                        "project-relative"
+                      ],
+                      "markdownEnumDescriptions": [
+                        "Prefers a non-relative import only if one is available that has fewer path segments than a relative import.",
+                        "Prefers a relative path to the imported file location.",
+                        "Prefers a non-relative import based on the `baseUrl` or `paths` configured in your `jsconfig.json` / `tsconfig.json`.",
+                        "Prefers a non-relative import only if the relative import path would leave the package or project directory."
+                      ],
+                      "type": "string"
+                    },
+                    "javascript.preferences.importModuleSpecifierEnding": {
+                      "default": "auto",
+                      "description": "Preferred path ending for auto imports.",
+                      "enum": [
+                        "auto",
+                        "minimal",
+                        "index",
+                        "js"
+                      ],
+                      "markdownEnumDescriptions": [
+                        "Use project settings to select a default.",
+                        "Shorten `./component/index.js` to `./component`.",
+                        "Shorten `./component/index.js` to `./component/index`.",
+                        "Do not shorten path endings; include the `.js` extension."
+                      ],
+                      "type": "string"
+                    },
+                    "javascript.preferences.jsxAttributeCompletionStyle": {
+                      "default": "auto",
+                      "description": "Preferred style for JSX attribute completions.",
+                      "enum": [
+                        "auto",
+                        "braces",
+                        "none"
+                      ],
+                      "markdownEnumDescriptions": [
+                        "Insert `={}` or `=\"\"` after attribute names based on the prop type. See `javascript.preferences.quoteStyle` to control the type of quotes used for string attributes.",
+                        "Insert `={}` after attribute names.",
+                        "Only insert attribute names."
+                      ],
+                      "type": "string"
+                    },
+                    "javascript.preferences.autoImportFileExcludePatterns": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "markdownDescription": "Specify glob patterns of files to exclude from auto imports. Requires using TypeScript 4.8 or newer in the workspace.",
+                      "type": "array",
+                      "default": []
+                    },
+                    "typescript.preferences.quoteStyle": {
+                      "default": "auto",
+                      "enum": [
+                        "auto",
+                        "single",
+                        "double"
+                      ],
+                      "markdownDescription": "Preferred quote style to use for Quick Fixes.",
+                      "markdownEnumDescriptions": [
+                        "Infer quote type from existing code",
+                        "Always use single quotes: `'`",
+                        "Always use double quotes: `\"`"
+                      ],
+                      "type": "string"
+                    },
+                    "typescript.preferences.importModuleSpecifier": {
+                      "default": "shortest",
+                      "description": "Preferred path style for auto imports.",
+                      "enum": [
+                        "shortest",
+                        "relative",
+                        "non-relative",
+                        "project-relative"
+                      ],
+                      "markdownEnumDescriptions": [
+                        "Prefers a non-relative import only if one is available that has fewer path segments than a relative import.",
+                        "Prefers a relative path to the imported file location.",
+                        "Prefers a non-relative import based on the `baseUrl` or `paths` configured in your `jsconfig.json` / `tsconfig.json`.",
+                        "Prefers a non-relative import only if the relative import path would leave the package or project directory."
+                      ],
+                      "type": "string"
+                    },
+                    "typescript.preferences.importModuleSpecifierEnding": {
+                      "default": "auto",
+                      "description": "Preferred path ending for auto imports.",
+                      "enum": [
+                        "auto",
+                        "minimal",
+                        "index",
+                        "js"
+                      ],
+                      "markdownEnumDescriptions": [
+                        "Use project settings to select a default.",
+                        "Shorten `./component/index.js` to `./component`.",
+                        "Shorten `./component/index.js` to `./component/index`.",
+                        "Do not shorten path endings; include the `.js` extension."
+                      ],
+                      "type": "string"
+                    },
+                    "typescript.preferences.jsxAttributeCompletionStyle": {
+                      "default": "auto",
+                      "description": "Preferred style for JSX attribute completions.",
+                      "enum": [
+                        "auto",
+                        "braces",
+                        "none"
+                      ],
+                      "markdownEnumDescriptions": [
+                        "Insert `={}` or `=\"\"` after attribute names based on the prop type. See `javascript.preferences.quoteStyle` to control the type of quotes used for string attributes.",
+                        "Insert `={}` after attribute names.",
+                        "Only insert attribute names."
+                      ],
+                      "type": "string"
+                    },
+                    "typescript.preferences.autoImportFileExcludePatterns": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "markdownDescription": "Specify glob patterns of files to exclude from auto imports. Requires using TypeScript 4.8 or newer in the workspace.",
+                      "type": "array",
+                      "default": []
+                    },
+                    "js/ts.format.enabled": {
+                      "type": "boolean",
+                      "default": true,
+                      "description": "Enable/disable the default JavaScript and TypeScript formatter."
+                    },
+                    "js/ts.format.insertSpaceAfterCommaDelimiter": {
+                      "type": "boolean",
+                      "default": true,
+                      "description": "Defines space handling after a comma delimiter."
+                    },
+                    "js/ts.format.insertSpaceAfterConstructor": {
+                      "type": "boolean",
+                      "default": false,
+                      "description": "Defines space handling after the constructor keyword."
+                    },
+                    "js/ts.format.insertSpaceAfterSemicolonInForStatements": {
+                      "type": "boolean",
+                      "default": true,
+                      "description": "Defines space handling after a semicolon in a for statement."
+                    },
+                    "js/ts.format.insertSpaceBeforeAndAfterBinaryOperators": {
+                      "type": "boolean",
+                      "default": true,
+                      "description": "Defines space handling after a binary operator."
+                    },
+                    "js/ts.format.insertSpaceAfterKeywordsInControlFlowStatements": {
+                      "type": "boolean",
+                      "default": true,
+                      "description": "Defines space handling after keywords in a control flow statement."
+                    },
+                    "js/ts.format.insertSpaceAfterFunctionKeywordForAnonymousFunctions": {
+                      "type": "boolean",
+                      "default": true,
+                      "description": "Defines space handling after function keyword for anonymous functions."
+                    },
+                    "js/ts.format.insertSpaceBeforeFunctionParenthesis": {
+                      "type": "boolean",
+                      "default": false,
+                      "description": "Defines space handling before function argument parentheses."
+                    },
+                    "js/ts.format.insertSpaceAfterOpeningAndBeforeClosingNonemptyParenthesis": {
+                      "type": "boolean",
+                      "default": false,
+                      "description": "Defines space handling after opening and before closing non-empty parenthesis."
+                    },
+                    "js/ts.format.insertSpaceAfterOpeningAndBeforeClosingNonemptyBrackets": {
+                      "type": "boolean",
+                      "default": false,
+                      "description": "Defines space handling after opening and before closing non-empty brackets."
+                    },
+                    "js/ts.format.insertSpaceAfterOpeningAndBeforeClosingNonemptyBraces": {
+                      "type": "boolean",
+                      "default": true,
+                      "description": "Defines space handling after opening and before closing non-empty braces."
+                    },
+                    "js/ts.format.insertSpaceAfterOpeningAndBeforeClosingEmptyBraces": {
+                      "type": "boolean",
+                      "default": true,
+                      "description": "Defines space handling after opening and before closing empty braces."
+                    },
+                    "js/ts.format.insertSpaceAfterOpeningAndBeforeClosingTemplateStringBraces": {
+                      "type": "boolean",
+                      "default": false,
+                      "description": "Defines space handling after opening and before closing template string braces."
+                    },
+                    "js/ts.format.insertSpaceAfterOpeningAndBeforeClosingJsxExpressionBraces": {
+                      "type": "boolean",
+                      "default": false,
+                      "description": "Defines space handling after opening and before closing JSX expression braces."
+                    },
+                    "js/ts.format.insertSpaceAfterTypeAssertion": {
+                      "type": "boolean",
+                      "default": false,
+                      "description": "Defines space handling after type assertions in TypeScript."
+                    },
+                    "js/ts.format.placeOpenBraceOnNewLineForFunctions": {
+                      "type": "boolean",
+                      "default": false,
+                      "description": "Defines whether an open brace is put onto a new line for functions or not."
+                    },
+                    "js/ts.format.placeOpenBraceOnNewLineForControlBlocks": {
+                      "type": "boolean",
+                      "default": false,
+                      "description": "Defines whether an open brace is put onto a new line for control blocks or not."
+                    },
+                    "js/ts.format.semicolons": {
+                      "type": "string",
+                      "default": "ignore",
+                      "description": "Defines handling of optional semicolons.",
+                      "enum": [
+                        "ignore",
+                        "insert",
+                        "remove"
+                      ],
+                      "enumDescriptions": [
+                        "Don't insert or remove any semicolons.",
+                        "Insert semicolons at statement ends.",
+                        "Remove unnecessary semicolons."
+                      ]
+                    },
+                    "js/ts.format.indentSwitchCase": {
+                      "type": "boolean",
+                      "default": true,
+                      "description": "Indent case clauses in switch statements. Requires using TypeScript 5.1+ in the workspace."
+                    },
                     "emmet.excludeLanguages": {
                       "default": [
                         "markdown"
@@ -233,7 +777,7 @@
                       "default": [],
                       "items": {
                         "type": "string"
-                      },
+                      }
                     },
                     "css.format.braceStyle": {
                       "default": "collapse",
@@ -442,7 +986,7 @@
                       "default": [],
                       "items": {
                         "type": "string"
-                      },
+                      }
                     },
                     "html.format.contentUnformatted": {
                       "default": "pre,code,textarea",
@@ -551,598 +1095,6 @@
                       "default": true,
                       "description": "Show references to MDN in hover.",
                       "type": "boolean"
-                    },
-                    // "vue.autoInsert.bracketSpacing": {
-                    //   "default": true,
-                    //   "markdownDescription": "Auto add space between double curly brackets: `{{|}}` -> `{{ | }}`",
-                    //   "type": "boolean"
-                    // },
-                    // "vue.autoInsert.dotValue": {
-                    //   "default": false,
-                    //   "markdownDescription": "Auto-complete Ref value with `.value`.",
-                    //   "type": "boolean"
-                    // },
-                    // "vue.codeActions.askNewComponentName": {
-                    //   "default": true,
-                    //   "markdownDescription": "Ask for new component name when extract component.",
-                    //   "type": "boolean"
-                    // },
-                    // "vue.editor.focusMode": {
-                    //   "default": true,
-                    //   "markdownDescription": "Sponsor this extension to unlock premium features. [Learn more](https://youtu.be/RcPcO4_Ct_U)",
-                    //   "type": "boolean"
-                    // },
-                    // "vue.editor.reactivityVisualization": {
-                    //   "default": true,
-                    //   "markdownDescription": "Sponsor this extension to unlock premium features. [Learn more](https://youtu.be/RcPcO4_Ct_U)",
-                    //   "type": "boolean"
-                    // },
-                    // "vue.editor.templateInterpolationDecorators": {
-                    //   "default": true,
-                    //   "markdownDescription": "Sponsor this extension to unlock premium features. [Learn more](https://youtu.be/RcPcO4_Ct_U)",
-                    //   "type": "boolean"
-                    // },
-                    "vue.format.script.enabled": {
-                      "type": "boolean",
-                      "default": true,
-                      "markdownDescription": "Enable formatting for `<script>` block."
-                    },
-                    "vue.format.script.initialIndent": {
-                      "default": false,
-                      "markdownDescription": "Initial indent for `<script>` block.",
-                      "type": "boolean"
-                    },
-                    "vue.format.style.enabled": {
-                      "type": "boolean",
-                      "default": true,
-                      "markdownDescription": "Enable formatting for `<style>` block."
-                    },
-                    "vue.format.style.initialIndent": {
-                      "default": false,
-                      "markdownDescription": "Initial indent for `<style>` block.",
-                      "type": "boolean"
-                    },
-                    "vue.format.template.enabled": {
-                      "type": "boolean",
-                      "default": true,
-                      "markdownDescription": "Enable formatting for `<template>` block."
-                    },
-                    "vue.format.template.initialIndent": {
-                      "default": true,
-                      "markdownDescription": "Initial indent for `<template>` block.",
-                      "type": "boolean"
-                    },
-                    "vue.format.wrapAttributes": {
-                      "default": "auto",
-                      "enum": [
-                        "auto",
-                        "force",
-                        "force-aligned",
-                        "force-expand-multiline",
-                        "aligned-multiple",
-                        "preserve",
-                        "preserve-aligned"
-                      ],
-                      "markdownDescription": "Wrap attributes.",
-                      "type": "string"
-                    },
-                    "vue.inlayHints.destructuredProps": {
-                      "default": false,
-                      "markdownDescription": "Show inlay hints for destructured props:\n\n```ts\nwatch(() => /* props. */foo, () => { ... });\n```",
-                      "type": "boolean"
-                    },
-                    "vue.inlayHints.inlineHandlerLeading": {
-                      "default": false,
-                      "markdownDescription": "Show inlay hints for event argument in inline handlers:\n\n```html\n<Comp @foo=\"/* $event => */console.log($event)\" />\n```",
-                      "type": "boolean"
-                    },
-                    "vue.inlayHints.missingProps": {
-                      "default": false,
-                      "markdownDescription": "Show inlay hints for missing required props:\n\n```html\n<Comp />\n<!-- ^ foo! -->\n```",
-                      "type": "boolean"
-                    },
-                    "vue.inlayHints.optionsWrapper": {
-                      "default": false,
-                      "markdownDescription": "Show inlay hints for component options wrapper for type support:\n\n```vue\n<script lang=\"ts\">\nexport default /* (await import('vue')).defineComponent( */{}/* ) */;\n</script>\n```",
-                      "type": "boolean"
-                    },
-                    "vue.inlayHints.vBindShorthand": {
-                      "default": false,
-                      "markdownDescription": "Show inlay hints for v-bind shorthand:\n\n```html\n<Comp :foo />\n     <!-- ^ =\"foo\" -->\n```",
-                      "type": "boolean"
-                    },
-                    // "vue.server.includeLanguages": {
-                    //   "default": [
-                    //     "vue"
-                    //   ],
-                    //   "items": {
-                    //     "type": "string"
-                    //   },
-                    //   "markdownDescription": "Configure the languages for which the extension should be activated.",
-                    //   "type": "array"
-                    // },
-                    "vue.server.excludeStyleLanguages": {
-                      "type": "array",
-                      "items": {
-                        "type": "string"
-                      },
-                      "default": [],
-                      "markdownDescription": "Style languages (the `lang` of `<style>` blocks, for example `scss`, `less`, `postcss` or `css`) that the built-in CSS service does not serve. Use it when another language server serves these blocks. For an excluded language, the built-in CSS service gives nothing in those blocks: completion, hover, diagnostics, navigation, rename, links, colors, folding and formatting. Formatting of those blocks is then the job of another tool. `v-bind()` in styles, the links between template classes and style blocks, and Emmet stay."
-                    },
-                    "vue.hover.rich": {
-                      "type": "boolean",
-                      "default": false,
-                      "markdownDescription": "(Experimental) Enable rich hover for Vue components using type information (show props, events, slots, exposed in table format)."
-                    },
-                    "vue.suggest.componentNameCasing": {
-                      "default": "preferPascalCase",
-                      "enum": [
-                        "preferKebabCase",
-                        "preferPascalCase",
-                        "alwaysKebabCase",
-                        "alwaysPascalCase"
-                      ],
-                      "enumDescriptions": [
-                        "Prefer kebab-case (lowercase with hyphens, e.g. my-component)",
-                        "Prefer PascalCase (UpperCamelCase, e.g. MyComponent)",
-                        "Always kebab-case (enforce kebab-case, e.g. my-component)",
-                        "Always PascalCase (enforce PascalCase, e.g. MyComponent)"
-                      ],
-                      "markdownDescription": "Preferred component name case.",
-                      "type": "string"
-                    },
-                    "vue.suggest.defineAssignment": {
-                      "default": true,
-                      "markdownDescription": "Auto add `const props = ` before `defineProps` when selecting the completion item `props`. (also `emit` and `slots`)",
-                      "type": "boolean"
-                    },
-                    "vue.suggest.propNameCasing": {
-                      "default": "preferKebabCase",
-                      "enum": [
-                        "preferKebabCase",
-                        "preferCamelCase",
-                        "alwaysKebabCase",
-                        "alwaysCamelCase"
-                      ],
-                      "enumDescriptions": [
-                        "Prefer kebab-case (lowercase with hyphens, e.g. my-prop)",
-                        "Prefer camelCase (lowerCamelCase, e.g. myProp)",
-                        "Always kebab-case (enforce kebab-case, e.g. my-prop)",
-                        "Always camelCase (enforce camelCase, e.g. myProp)"
-                      ],
-                      "markdownDescription": "Preferred attr name case.",
-                      "type": "string"
-                    },
-                    // "vue.trace.server": {
-                    //   "default": "off",
-                    //   "enum": [
-                    //     "off",
-                    //     "messages",
-                    //     "verbose"
-                    //   ],
-                    //   "markdownDescription": "Traces the communication between VS Code and the language server.",
-                    //   "type": "string"
-                    // },
-                    "typescript.preferences.autoImportFileExcludePatterns": {
-                      "items": {
-                        "type": "string"
-                      },
-                      "markdownDescription": "Specify glob patterns of files to exclude from auto imports. Requires using TypeScript 4.8 or newer in the workspace.",
-                      "type": "array"
-                    },
-                    "typescript.preferences.importModuleSpecifier": {
-                      "default": "shortest",
-                      "description": "Preferred path style for auto imports.",
-                      "enum": [
-                        "shortest",
-                        "relative",
-                        "non-relative",
-                        "project-relative"
-                      ],
-                      "markdownEnumDescriptions": [
-                        "Prefers a non-relative import only if one is available that has fewer path segments than a relative import.",
-                        "Prefers a relative path to the imported file location.",
-                        "Prefers a non-relative import based on the `baseUrl` or `paths` configured in your `jsconfig.json` / `tsconfig.json`.",
-                        "Prefers a non-relative import only if the relative import path would leave the package or project directory."
-                      ],
-                      "type": "string"
-                    },
-                    "typescript.preferences.importModuleSpecifierEnding": {
-                      "default": "auto",
-                      "description": "Preferred path ending for auto imports.",
-                      "enum": [
-                        "auto",
-                        "minimal",
-                        "index",
-                        "js"
-                      ],
-                      "markdownEnumDescriptions": [
-                        "Use project settings to select a default.",
-                        "Shorten `./component/index.js` to `./component`.",
-                        "Shorten `./component/index.js` to `./component/index`.",
-                        "Do not shorten path endings; include the `.js` extension."
-                      ],
-                      "type": "string"
-                    },
-                    "typescript.preferences.jsxAttributeCompletionStyle": {
-                      "default": "auto",
-                      "description": "Preferred style for JSX attribute completions.",
-                      "enum": [
-                        "auto",
-                        "braces",
-                        "none"
-                      ],
-                      "markdownEnumDescriptions": [
-                        "Insert `={}` or `=\"\"` after attribute names based on the prop type. See `javascript.preferences.quoteStyle` to control the type of quotes used for string attributes.",
-                        "Insert `={}` after attribute names.",
-                        "Only insert attribute names."
-                      ],
-                      "type": "string"
-                    },
-                    "typescript.preferences.quoteStyle": {
-                      "default": "auto",
-                      "enum": [
-                        "auto",
-                        "single",
-                        "double"
-                      ],
-                      "markdownDescription": "Preferred quote style to use for Quick Fixes.",
-                      "markdownEnumDescriptions": [
-                        "Infer quote type from existing code",
-                        "Always use single quotes: `'`",
-                        "Always use double quotes: `\"`"
-                      ],
-                      "type": "string"
-                    },
-                    "typescript.suggest.autoImports": {
-                      "default": true,
-                      "description": "Enable/disable auto import suggestions.",
-                      "type": "boolean"
-                    },
-                    "typescript.suggest.classMemberSnippets.enabled": {
-                      "default": true,
-                      "description": "Enable/disable snippet completions for class members.",
-                      "type": "boolean"
-                    },
-                    "typescript.suggest.completeFunctionCalls": {
-                      "default": false,
-                      "description": "Complete functions with their parameter signature.",
-                      "type": "boolean"
-                    },
-                    "typescript.suggest.includeAutomaticOptionalChainCompletions": {
-                      "default": true,
-                      "description": "Enable/disable showing completions on potentially undefined values that insert an optional chain call. Requires strict null checks to be enabled.",
-                      "type": "boolean"
-                    },
-                    "typescript.suggest.includeCompletionsForImportStatements": {
-                      "default": true,
-                      "description": "Enable/disable auto-import-style completions on partially-typed import statements.",
-                      "type": "boolean"
-                    },
-                    "typescript.suggest.includeCompletionsWithSnippetText": {
-                      "default": true,
-                      "description": "Enable/disable snippet completions from TS Server.",
-                      "type": "boolean"
-                    },
-                    "typescript.suggest.jsdoc.generateReturns": {
-                      "default": true,
-                      "markdownDescription": "Enable/disable generating `@returns` annotations for JSDoc templates.",
-                      "type": "boolean"
-                    },
-                    "typescript.suggest.objectLiteralMethodSnippets.enabled": {
-                      "default": true,
-                      "description": "Enable/disable snippet completions for methods in object literals. Requires using TypeScript 4.7+ in the workspace.",
-                      "type": "boolean"
-                    },
-                    "typescript.inlayHints.enumMemberValues.enabled": {
-                      "type": "boolean",
-                      "default": false,
-                      "markdownDescription": "Enable/disable inlay hints for member values in enum declarations: \n\n ```typescript\n enum MyValue {\n   A /* = 0 */;\n   B /* = 1 */;\n }\n ```\n \n Require TypeScript 4.4+."
-                    },
-                    "typescript.inlayHints.functionLikeReturnTypes.enabled": {
-                      "type": "boolean",
-                      "default": false,
-                      "markdownDescription": "Enable/disable inlay hints for implicit return types on function signatures:\n\n ```typescript\n function foo() /* :number */ {\n   return Date.now();\n }\n ```\n Require TypeScript 4.4+."
-                    },
-                    "typescript.inlayHints.parameterTypes.enabled": {
-                      "type": "boolean",
-                      "default": false,
-                      "markdownDescription": "Enable/disable inlay hints for parameter names: \n\n ```typescript\n parseInt(/* str: */ '123', /* radix: */ 8)\n ```\n Require TypeScript 4.4+."
-                    },
-                    "typescript.inlayHints.parameterNames.enabled": {
-                      "enum": [
-                        "all",
-                        "literals",
-                        "none"
-                      ],
-                      "default": "none",
-                      "markdownEnumDescriptions": [
-                        "Enable parameter name hints for literal and non-literal arguments.",
-                        "Enable parameter name hints only for literal arguments.",
-                        "Disable parameter name hints."
-                      ]
-                    },
-                    "typescript.inlayHints.parameterNames.suppressWhenArgumentMatchesName": {
-                      "type": "boolean",
-                      "default": true,
-                      "markdownDescription": ""
-                    },
-                    "typescript.inlayHints.propertyDeclarationTypes.enabled": {
-                      "type": "boolean",
-                      "default": false,
-                      "markdownDescription": "Enable/disable inlay hints for implicit types on property declarations: \n\n ```typescript\n class Foo {\n   prop /* :number */ = Date.now;\n }\n ```\n Require TypeScript 4.4+."
-                    },
-                    "typescript.inlayHints.variableTypes.enabled": {
-                      "type": "boolean",
-                      "default": false,
-                      "markdownDescription": "Enable/disable inlay hints for implicit variable types: \n\n ```typescript\n const foo /* :number */ = Date.now();\n ``` \n Require TypeScript 4.4+."
-                    },
-                    "typescript.inlayHints.variableTypes.suppressWhenTypeMatchesName.enabled": {
-                      "type": "boolean",
-                      "default": true,
-                    },
-                    "javascript.preferences.autoImportFileExcludePatterns": {
-                      "items": {
-                        "type": "string"
-                      },
-                      "markdownDescription": "Specify glob patterns of files to exclude from auto imports. Requires using TypeScript 4.8 or newer in the workspace.",
-                      "type": "array"
-                    },
-                    "javascript.preferences.importModuleSpecifier": {
-                      "default": "shortest",
-                      "description": "Preferred path style for auto imports.",
-                      "enum": [
-                        "shortest",
-                        "relative",
-                        "non-relative",
-                        "project-relative"
-                      ],
-                      "markdownEnumDescriptions": [
-                        "Prefers a non-relative import only if one is available that has fewer path segments than a relative import.",
-                        "Prefers a relative path to the imported file location.",
-                        "Prefers a non-relative import based on the `baseUrl` or `paths` configured in your `jsconfig.json` / `tsconfig.json`.",
-                        "Prefers a non-relative import only if the relative import path would leave the package or project directory."
-                      ],
-                      "type": "string"
-                    },
-                    "javascript.preferences.importModuleSpecifierEnding": {
-                      "default": "auto",
-                      "description": "Preferred path ending for auto imports.",
-                      "enum": [
-                        "auto",
-                        "minimal",
-                        "index",
-                        "js"
-                      ],
-                      "markdownEnumDescriptions": [
-                        "Use project settings to select a default.",
-                        "Shorten `./component/index.js` to `./component`.",
-                        "Shorten `./component/index.js` to `./component/index`.",
-                        "Do not shorten path endings; include the `.js` extension."
-                      ],
-                      "type": "string"
-                    },
-                    "javascript.preferences.jsxAttributeCompletionStyle": {
-                      "default": "auto",
-                      "description": "Preferred style for JSX attribute completions.",
-                      "enum": [
-                        "auto",
-                        "braces",
-                        "none"
-                      ],
-                      "markdownEnumDescriptions": [
-                        "Insert `={}` or `=\"\"` after attribute names based on the prop type. See `javascript.preferences.quoteStyle` to control the type of quotes used for string attributes.",
-                        "Insert `={}` after attribute names.",
-                        "Only insert attribute names."
-                      ],
-                      "type": "string"
-                    },
-                    "javascript.preferences.quoteStyle": {
-                      "default": "auto",
-                      "enum": [
-                        "auto",
-                        "single",
-                        "double"
-                      ],
-                      "markdownDescription": "Preferred quote style to use for Quick Fixes.",
-                      "markdownEnumDescriptions": [
-                        "Infer quote type from existing code",
-                        "Always use single quotes: `'`",
-                        "Always use double quotes: `\"`"
-                      ],
-                      "type": "string"
-                    },
-                    "javascript.suggest.autoImports": {
-                      "default": true,
-                      "description": "Enable/disable auto import suggestions.",
-                      "type": "boolean"
-                    },
-                    "javascript.suggest.classMemberSnippets.enabled": {
-                      "default": true,
-                      "description": "Enable/disable snippet completions for class members.",
-                      "type": "boolean"
-                    },
-                    "javascript.suggest.completeFunctionCalls": {
-                      "default": false,
-                      "description": "Complete functions with their parameter signature.",
-                      "type": "boolean"
-                    },
-                    "javascript.suggest.includeAutomaticOptionalChainCompletions": {
-                      "default": true,
-                      "description": "Enable/disable showing completions on potentially undefined values that insert an optional chain call. Requires strict null checks to be enabled.",
-                      "type": "boolean"
-                    },
-                    "javascript.suggest.includeCompletionsForImportStatements": {
-                      "default": true,
-                      "description": "Enable/disable auto-import-style completions on partially-typed import statements.",
-                      "type": "boolean"
-                    },
-                    "javascript.suggest.includeCompletionsWithSnippetText": {
-                      "default": true,
-                      "description": "Enable/disable snippet completions from TS Server.",
-                      "type": "boolean"
-                    },
-                    "javascript.suggest.jsdoc.generateReturns": {
-                      "default": true,
-                      "markdownDescription": "Enable/disable generating `@returns` annotations for JSDoc templates.",
-                      "type": "boolean"
-                    },
-                    "javascript.suggest.objectLiteralMethodSnippets.enabled": {
-                      "default": true,
-                      "description": "Enable/disable snippet completions for methods in object literals. Requires using TypeScript 4.7+ in the workspace.",
-                      "type": "boolean"
-                    },
-                    "javascript.inlayHints.enumMemberValues.enabled": {
-                      "type": "boolean",
-                      "default": false,
-                      "markdownDescription": "Enable/disable inlay hints for member values in enum declarations: \n\n ```typescript\n enum MyValue {\n   A /* = 0 */;\n   B /* = 1 */;\n }\n ```\n \n Require TypeScript 4.4+."
-                    },
-                    "javascript.inlayHints.functionLikeReturnTypes.enabled": {
-                      "type": "boolean",
-                      "default": false,
-                      "markdownDescription": "Enable/disable inlay hints for implicit return types on function signatures:\n\n ```typescript\n function foo() /* :number */ {\n   return Date.now();\n }\n ```\n Require TypeScript 4.4+."
-                    },
-                    "javascript.inlayHints.parameterTypes.enabled": {
-                      "type": "boolean",
-                      "default": false,
-                      "markdownDescription": "Enable/disable inlay hints for parameter names: \n\n ```typescript\n parseInt(/* str: */ '123', /* radix: */ 8)\n ```\n Require TypeScript 4.4+."
-                    },
-                    "javascript.inlayHints.parameterNames.enabled": {
-                      "enum": [
-                        "all",
-                        "literals",
-                        "none"
-                      ],
-                      "default": "none",
-                      "markdownEnumDescriptions": [
-                        "Enable parameter name hints for literal and non-literal arguments.",
-                        "Enable parameter name hints only for literal arguments.",
-                        "Disable parameter name hints."
-                      ]
-                    },
-                    "javascript.inlayHints.parameterNames.suppressWhenArgumentMatchesName": {
-                      "type": "boolean",
-                      "default": true,
-                      "markdownDescription": ""
-                    },
-                    "javascript.inlayHints.propertyDeclarationTypes.enabled": {
-                      "type": "boolean",
-                      "default": false,
-                      "markdownDescription": "Enable/disable inlay hints for implicit types on property declarations: \n\n ```typescript\n class Foo {\n   prop /* :number */ = Date.now;\n }\n ```\n Require TypeScript 4.4+."
-                    },
-                    "javascript.inlayHints.variableTypes.enabled": {
-                      "type": "boolean",
-                      "default": false,
-                      "markdownDescription": "Enable/disable inlay hints for implicit variable types: \n\n ```typescript\n const foo /* :number */ = Date.now();\n ``` \n Require TypeScript 4.4+."
-                    },
-                    "javascript.inlayHints.variableTypes.suppressWhenTypeMatchesName.enabled": {
-                      "type": "boolean",
-                      "default": true,
-                    },
-                    "js/ts.format.enabled": {
-                      "type": "boolean",
-                      "default": true,
-                      "description": "Enable/disable the default JavaScript and TypeScript formatter."
-                    },
-                    "js/ts.format.insertSpaceAfterCommaDelimiter": {
-                      "type": "boolean",
-                      "default": true,
-                      "description": "Defines space handling after a comma delimiter."
-                    },
-                    "js/ts.format.insertSpaceAfterConstructor": {
-                      "type": "boolean",
-                      "default": false,
-                      "description": "Defines space handling after the constructor keyword."
-                    },
-                    "js/ts.format.insertSpaceAfterSemicolonInForStatements": {
-                      "type": "boolean",
-                      "default": true,
-                      "description": "Defines space handling after a semicolon in a for statement."
-                    },
-                    "js/ts.format.insertSpaceBeforeAndAfterBinaryOperators": {
-                      "type": "boolean",
-                      "default": true,
-                      "description": "Defines space handling after a binary operator."
-                    },
-                    "js/ts.format.insertSpaceAfterKeywordsInControlFlowStatements": {
-                      "type": "boolean",
-                      "default": true,
-                      "description": "Defines space handling after keywords in a control flow statement."
-                    },
-                    "js/ts.format.insertSpaceAfterFunctionKeywordForAnonymousFunctions": {
-                      "type": "boolean",
-                      "default": true,
-                      "description": "Defines space handling after function keyword for anonymous functions."
-                    },
-                    "js/ts.format.insertSpaceBeforeFunctionParenthesis": {
-                      "type": "boolean",
-                      "default": false,
-                      "description": "Defines space handling before function argument parentheses."
-                    },
-                    "js/ts.format.insertSpaceAfterOpeningAndBeforeClosingNonemptyParenthesis": {
-                      "type": "boolean",
-                      "default": false,
-                      "description": "Defines space handling after opening and before closing non-empty parenthesis."
-                    },
-                    "js/ts.format.insertSpaceAfterOpeningAndBeforeClosingNonemptyBrackets": {
-                      "type": "boolean",
-                      "default": false,
-                      "description": "Defines space handling after opening and before closing non-empty brackets."
-                    },
-                    "js/ts.format.insertSpaceAfterOpeningAndBeforeClosingNonemptyBraces": {
-                      "type": "boolean",
-                      "default": true,
-                      "description": "Defines space handling after opening and before closing non-empty braces."
-                    },
-                    "js/ts.format.insertSpaceAfterOpeningAndBeforeClosingEmptyBraces": {
-                      "type": "boolean",
-                      "default": true,
-                      "description": "Defines space handling after opening and before closing empty braces."
-                    },
-                    "js/ts.format.insertSpaceAfterOpeningAndBeforeClosingTemplateStringBraces": {
-                      "type": "boolean",
-                      "default": false,
-                      "description": "Defines space handling after opening and before closing template string braces."
-                    },
-                    "js/ts.format.insertSpaceAfterOpeningAndBeforeClosingJsxExpressionBraces": {
-                      "type": "boolean",
-                      "default": false,
-                      "description": "Defines space handling after opening and before closing JSX expression braces."
-                    },
-                    "js/ts.format.insertSpaceAfterTypeAssertion": {
-                      "type": "boolean",
-                      "default": false,
-                      "description": "Defines space handling after type assertions in TypeScript."
-                    },
-                    "js/ts.format.placeOpenBraceOnNewLineForFunctions": {
-                      "type": "boolean",
-                      "default": false,
-                      "description": "Defines whether an open brace is put onto a new line for functions or not."
-                    },
-                    "js/ts.format.placeOpenBraceOnNewLineForControlBlocks": {
-                      "type": "boolean",
-                      "default": false,
-                      "description": "Defines whether an open brace is put onto a new line for control blocks or not."
-                    },
-                    "js/ts.format.semicolons": {
-                      "type": "string",
-                      "default": "ignore",
-                      "description": "Defines handling of optional semicolons.",
-                      "enum": [
-                        "ignore",
-                        "insert",
-                        "remove"
-                      ],
-                      "enumDescriptions": [
-                        "Don't insert or remove any semicolons.",
-                        "Insert semicolons at statement ends.",
-                        "Remove unnecessary semicolons."
-                      ]
-                    },
-                    "js/ts.format.indentSwitchCase": {
-                      "type": "boolean",
-                      "default": true,
-                      "description": "Indent case clauses in switch statements. Requires using TypeScript 5.1+ in the workspace."
                     }
                   }
                 }

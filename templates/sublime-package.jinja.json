@@ -1,0 +1,313 @@
+{
+  "contributions": {
+    "settings": [
+      {
+        "file_patterns": [
+          "/LSP-vue.sublime-settings"
+        ],
+        "schema": {
+          "$id": "sublime://settings/LSP-vue",
+          "definitions": {
+            "PluginConfig": {
+              "properties": {
+                "server_path": {
+                  "type": "string",
+                  "default": "auto",
+                  "markdownDescription": "The path to the server binary to use for starting the language server. Use `auto` for the package to manage (install/update) server automatically.\n\n> [!NOTE]\n> Change this instead of directly updating `command` - the `${server_path}` variable is dynamically resolved based on this setting.\n\n> [!WARNING]\n> Using custom binary could result in package settings not matching what server supports."
+                },
+                "settings": {
+                  "additionalProperties": false,
+                  "properties": {{ settings | indent(18) }}
+                }
+              }
+            }
+          },
+          "allOf": [
+            {
+              "$ref": "sublime://settings/LSP-plugin-base"
+            },
+            {
+              "$ref": "sublime://settings/LSP-vue#/definitions/PluginConfig"
+            }
+          ]
+        }
+      },
+      {
+        "file_patterns": [
+          "/*.sublime-project"
+        ],
+        "schema": {
+          "properties": {
+            "settings": {
+              "properties": {
+                "LSP": {
+                  "properties": {
+                    "LSP-vue": {
+                      "$ref": "sublime://settings/LSP-vue#/definitions/PluginConfig"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "file_patterns": [
+          "/tsconfig.json",
+          "/tsconfig-*.json",
+          "/tsconfig.*.json",
+          "/jsconfig.json",
+          "/jsconfig-*.json",
+          "/jsconfig.*.json",
+        ],
+        "schema": {
+          "definitions": {
+            "vueCompilerOptions": {
+              "type": "object",
+              "properties": {
+                "target": {
+                  "default": "auto",
+                  "enum": [
+                    "auto",
+                    3.3,
+                    3.5,
+                    3.6,
+                    99
+                  ],
+                  "markdownDescription": "Target version of Vue."
+                },
+                "lib": {
+                  "default": "vue",
+                  "markdownDescription": "Specify module name for import regular types."
+                },
+                "typesRoot": {
+                  "type": "string",
+                  "default": "@vue/content-mapper/types",
+                  "markdownDescription": "Root path for helper type definitions. See: https://github.com/vuejs/language-tools/pull/5872"
+                },
+                "jsxSlots": {
+                  "type": "boolean",
+                  "default": false,
+                  "markdownDescription": "Generate slots type for `JSX.ElementChildrenAttribute`."
+                },
+                "strictCssModules": {
+                  "type": "boolean",
+                  "default": false,
+                  "markdownDescription": "Strict type checking of CSS modules."
+                },
+                "inferComponentDollarEl": {
+                  "type": "boolean",
+                  "default": false,
+                  "markdownDescription": "Infer `$el` type on the component instance."
+                },
+                "inferComponentDollarRefs": {
+                  "type": "boolean",
+                  "default": false,
+                  "markdownDescription": "Infer `$refs` type on the component instance."
+                },
+                "inferTemplateDollarAttrs": {
+                  "type": "boolean",
+                  "default": false,
+                  "markdownDescription": "Infer `$attrs` type in the template and the return type of `useAttrs`."
+                },
+                "inferTemplateDollarEl": {
+                  "type": "boolean",
+                  "default": false,
+                  "markdownDescription": "Infer `$el` type in the template."
+                },
+                "inferTemplateDollarRefs": {
+                  "type": "boolean",
+                  "default": false,
+                  "markdownDescription": "Infer `$refs` type in the template."
+                },
+                "inferTemplateDollarSlots": {
+                  "type": "boolean",
+                  "default": false,
+                  "markdownDescription": "Infer `$slots` type in the template and the return type of `useSlots`."
+                },
+                "vapor": {
+                  "type": "boolean",
+                  "default": false,
+                  "markdownDescription": "Enable Vapor mode for all Vue SFCs."
+                },
+                "resolveStyleClassNames": {
+                  "type": [
+                    "boolean",
+                    "string"
+                  ],
+                  "default": "scoped",
+                  "enum": [
+                    true,
+                    false,
+                    "scoped"
+                  ],
+                  "markdownDescription": "Enable to apply completions and document links for CSS class names used in templates."
+                },
+                "fallthroughComponentNames": {
+                  "type": "array",
+                  "default": [
+                    "Transition",
+                    "KeepAlive",
+                    "Teleport",
+                    "Suspense"
+                  ],
+                  "markdownDescription": "Component names that will be transparent when collecting single root child nodes and fallthrough attributes."
+                },
+                "dataAttributes": {
+                  "type": "array",
+                  "default": [
+                    "data-*"
+                  ],
+                  "markdownDescription": "Attribute patterns allowed on native elements and components. Components still check the types of matching declared props."
+                },
+                "optionsWrapper": {
+                  "type": "array",
+                  "default": [
+                    "(await import('vue')).defineComponent(",
+                    ")"
+                  ],
+                  "markdownDescription": "How to wrap option of `export default { ... }`. Default: `[\"(await import('vue')).defineComponent(\", \")\"]`."
+                },
+                "macros": {
+                  "type": "object",
+                  "default": {
+                    "defineProps": [
+                      "defineProps"
+                    ],
+                    "defineModel": [
+                      "defineModel"
+                    ],
+                    "defineEmits": [
+                      "defineEmits"
+                    ],
+                    "defineSlots": [
+                      "defineSlots"
+                    ],
+                    "defineExpose": [
+                      "defineExpose"
+                    ],
+                    "defineOptions": [
+                      "defineOptions"
+                    ],
+                    "withDefaults": [
+                      "withDefaults"
+                    ]
+                  }
+                },
+                "composables": {
+                  "type": "object",
+                  "default": {
+                    "useAttrs": [
+                      "useAttrs"
+                    ],
+                    "useCssModule": [
+                      "useCssModule"
+                    ],
+                    "useSlots": [
+                      "useSlots"
+                    ],
+                    "useTemplateRef": [
+                      "useTemplateRef",
+                      "templateRef"
+                    ]
+                  }
+                },
+                "plugins": {
+                  "type": "array",
+                  "default": [],
+                  "items": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string",
+                            "markdownDescription": "Name of the plugin module to be required."
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "markdownDescription": "Plugins to be used in the SFC compiler."
+                },
+                "vModelPropName": {
+                  "type": "object",
+                  "default": {},
+                  "additionalProperties": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "const": false
+                      }
+                    ]
+                  },
+                  "markdownDescription": "Prop that a `v-model` without an argument binds, keyed by tag, or `false` to bind none and only check the expression on its own. Tags match in any casing (`MyInput` and `my-input` are the same), and entries are merged over the built-in rules, then overridden per file by an SFC root comment such as `<!-- @vModelPropName { \"my-input\": false } -->`.\n\nBuilt-in rules follow `@vue/compiler-dom`: `<textarea>`, `<select>` and text-like `<input>`s bind `value`; checkbox, radio, file and dynamic `:type` `<input>`s bind none; components bind `modelValue`. An entry of a native tag such as `textarea` does not apply to a component of the same name.\n\nCustom elements need an entry, e.g. `{ \"my-input\": \"value\", \"my-switch\": \"checked\" }`: `v-model` then checks the expression against that prop and checks writing the prop's type back to it, instead of listening to `update:modelValue`."
+                }
+              }
+            },
+            "contentMapperOptions": {
+              "type": "object",
+              "properties": {
+                "languageFeatures": {
+                  "type": "boolean",
+                  "default": true,
+                  "markdownDescription": "Include static language-feature capabilities in source mappings. Set to `false` for CLI-only projects to reduce mapping work while preserving diagnostic spans."
+                },
+                "format": {
+                  "enum": [
+                    "sfc",
+                    "vitepress",
+                    "petite-vue"
+                  ],
+                  "default": "sfc",
+                  "markdownDescription": "How this entry's files are parsed, regardless of their extension: `sfc` for Vue single-file components, `vitepress` for VitePress markdown, `petite-vue` for petite-vue HTML pages."
+                }
+              },
+              "allOf": [
+                {
+                  "$ref": "#/definitions/vueCompilerOptions"
+                }
+              ]
+            }
+          },
+          "properties": {
+            "vueCompilerOptions": {
+              "$ref": "#/definitions/vueCompilerOptions",
+              "deprecationMessage": "Deprecated: configure Vue options under contentMappers[].options instead."
+            },
+            "contentMappers": {
+              "type": "array",
+              "items": {
+                "if": {
+                  "required": [
+                    "package"
+                  ],
+                  "properties": {
+                    "package": {
+                      "enum": [
+                        "@vue/content-mapper"
+                      ]
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "options": {
+                      "$ref": "#/definitions/contentMapperOptions"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+    ]
+  }
+}
