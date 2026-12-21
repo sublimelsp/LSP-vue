@@ -2,8 +2,8 @@
   "name": "sublime-volar",
   "private": true,
   "dependencies": {
-    "@vue/content-mapper": "4.0.0-alpha.14",
-    "@vue/language-server": "4.0.0-alpha.14",
+    "@vue/content-mapper": "4.0.0-alpha.15",
+    "@vue/language-server": "4.0.0-alpha.15",
     "typescript": "7.1.2"
   }
 }
