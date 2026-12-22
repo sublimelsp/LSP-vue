@@ -68,16 +68,25 @@
               "properties": {
                 "target": {
                   "default": "auto",
-                  "enum": [
-                    "auto",
-                    3.3,
-                    3.5,
-                    3.6,
-                    99
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "auto",
+                        3.3,
+                        3.4,
+                        3.5,
+                        3.6,
+                        99
+                      ]
+                    },
+                    {
+                      "type": "number"
+                    }
                   ],
-                  "markdownDescription": "Target version of Vue."
+                  "markdownDescription": "Target version of Vue: a minor version such as `3.5`, `99` for the latest one, or `auto` to read it from `node_modules/vue/package.json`."
                 },
                 "lib": {
+                  "type": "string",
                   "default": "vue",
                   "markdownDescription": "Specify module name for import regular types."
                 },
@@ -152,6 +161,9 @@
                     "Teleport",
                     "Suspense"
                   ],
+                  "items": {
+                    "type": "string"
+                  },
                   "markdownDescription": "Component names that will be transparent when collecting single root child nodes and fallthrough attributes."
                 },
                 "dataAttributes": {
@@ -159,6 +171,10 @@
                   "default": [
                     "data-*"
                   ],
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
                   "markdownDescription": "Attribute patterns allowed on native elements and components. Components still check the types of matching declared props."
                 },
                 "optionsWrapper": {
@@ -167,7 +183,19 @@
                     "(await import('vue')).defineComponent(",
                     ")"
                   ],
-                  "markdownDescription": "How to wrap option of `export default { ... }`. Default: `[\"(await import('vue')).defineComponent(\", \")\"]`."
+                  "items": {
+                    "type": "string"
+                  },
+                  "anyOf": [
+                    {
+                      "maxItems": 0
+                    },
+                    {
+                      "minItems": 2,
+                      "maxItems": 2
+                    }
+                  ],
+                  "markdownDescription": "The code to put before and after the options of `export default { ... }`, or an empty array for none. Default: `[\"(await import('vue')).defineComponent(\", \")\"]`."
                 },
                 "macros": {
                   "type": "object",
@@ -193,7 +221,53 @@
                     "withDefaults": [
                       "withDefaults"
                     ]
-                  }
+                  },
+                  "properties": {
+                    "defineProps": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "defineModel": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "defineEmits": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "defineSlots": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "defineExpose": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "defineOptions": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "withDefaults": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "additionalProperties": false,
+                  "markdownDescription": "The names of the calls to read as each macro. The lists that are not set keep their default."
                 },
                 "composables": {
                   "type": "object",
@@ -211,7 +285,35 @@
                       "useTemplateRef",
                       "templateRef"
                     ]
-                  }
+                  },
+                  "properties": {
+                    "useAttrs": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "useCssModule": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "useSlots": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "useTemplateRef": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "additionalProperties": false,
+                  "markdownDescription": "The names of the calls to read as each composable. The lists that are not set keep their default."
                 },
                 "plugins": {
                   "type": "array",
@@ -223,6 +325,9 @@
                       },
                       {
                         "type": "object",
+                        "required": [
+                          "name"
+                        ],
                         "properties": {
                           "name": {
                             "type": "string",
@@ -260,13 +365,20 @@
                   "markdownDescription": "Include static language-feature capabilities in source mappings. Set to `false` for CLI-only projects to reduce mapping work while preserving diagnostic spans."
                 },
                 "format": {
-                  "enum": [
-                    "sfc",
-                    "vitepress",
-                    "petite-vue"
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "sfc",
+                        "vitepress",
+                        "petite-vue"
+                      ]
+                    },
+                    {
+                      "type": "string"
+                    }
                   ],
                   "default": "sfc",
-                  "markdownDescription": "How this entry's files are parsed, regardless of their extension: `sfc` for Vue single-file components, `vitepress` for VitePress markdown, `petite-vue` for petite-vue HTML pages."
+                  "markdownDescription": "How this entry's files are parsed, regardless of their extension: `sfc` for Vue single-file components, `vitepress` for VitePress markdown, `petite-vue` for petite-vue HTML pages, or the name of a format that one of the `plugins` provides."
                 }
               },
               "allOf": [
