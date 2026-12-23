@@ -65,12 +65,9 @@ The server doesn't provide semantic tokens. Component tags get their color from 
 
 ### Known limitations
 
-These are limitations of Vue Language Tools 4 and TypeScript 7.1, not of this package. See the [changelog](https://github.com/vuejs/language-tools/blob/master/CHANGELOG.md) of Vue Language Tools for the details.
-
-- Formatting, folding, selection ranges, document symbols and JSX closing tags are not available in `<script>` blocks and template expressions.
-- When you rename a name that a shorthand uses (`:count`, `:foo-bar`, `{ foo }`), the shorthand doesn't change. Renaming from the shorthand does nothing.
-- Go to definition on an import of a Vue file through a `paths` alias (`import Foo from '@/Foo.vue'`) gives no result. A relative import works.
-- An auto-import into an empty `<script setup>` or `<script>` of a component with a template goes into the template.
+- `LSP: Expand Selection` and the folding commands of LSP don’t work inside `<script>` blocks. `LSP-tsgo` supports them there, but LSP asks only one server, which is `LSP-vue` for Vue files.
+- JSX closing tags are not inserted, because LSP doesn’t support the request that the TypeScript server uses for them.
+- When you rename a name that a shorthand in the template uses (`:count`, `:foo-bar`, `{ foo }`), the shorthand doesn’t change. Renaming from the shorthand does nothing.
 
 ### Inlay hints
 
