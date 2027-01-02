@@ -65,7 +65,7 @@ The server doesn't provide semantic tokens. Component tags get their color from 
 
 ### Known limitations
 
-- `LSP: Expand Selection` and the folding commands of LSP don’t work inside `<script>` blocks. `LSP-tsgo` supports them there, but LSP asks only one server, which is `LSP-vue` for Vue files.
+- `LSP: Expand Selection` doesn’t work inside `<script>` blocks. `LSP-tsgo` supports it there, but LSP asks only one server, which is `LSP-vue` for Vue files.
 - JSX closing tags are not inserted, because LSP doesn’t support the request that the TypeScript server uses for them.
 - When you rename a name that a shorthand in the template uses (`:count`, `:foo-bar`, `{ foo }`), the shorthand doesn’t change. Renaming from the shorthand does nothing.
 
