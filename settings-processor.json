@@ -378,6 +378,116 @@
                     }
                 },
                 {
+                    "title": "Formatting of script blocks and template expressions, by the TypeScript language server",
+                    "properties": {
+                        "js/ts.format.enabled": {
+                            "type": "boolean",
+                            "default": true,
+                            "description": "Enable/disable the default JavaScript and TypeScript formatter."
+                        },
+                        "js/ts.format.insertSpaceAfterCommaDelimiter": {
+                            "type": "boolean",
+                            "default": true,
+                            "description": "Defines space handling after a comma delimiter."
+                        },
+                        "js/ts.format.insertSpaceAfterConstructor": {
+                            "type": "boolean",
+                            "default": false,
+                            "description": "Defines space handling after the constructor keyword."
+                        },
+                        "js/ts.format.insertSpaceAfterSemicolonInForStatements": {
+                            "type": "boolean",
+                            "default": true,
+                            "description": "Defines space handling after a semicolon in a for statement."
+                        },
+                        "js/ts.format.insertSpaceBeforeAndAfterBinaryOperators": {
+                            "type": "boolean",
+                            "default": true,
+                            "description": "Defines space handling after a binary operator."
+                        },
+                        "js/ts.format.insertSpaceAfterKeywordsInControlFlowStatements": {
+                            "type": "boolean",
+                            "default": true,
+                            "description": "Defines space handling after keywords in a control flow statement."
+                        },
+                        "js/ts.format.insertSpaceAfterFunctionKeywordForAnonymousFunctions": {
+                            "type": "boolean",
+                            "default": true,
+                            "description": "Defines space handling after function keyword for anonymous functions."
+                        },
+                        "js/ts.format.insertSpaceBeforeFunctionParenthesis": {
+                            "type": "boolean",
+                            "default": false,
+                            "description": "Defines space handling before function argument parentheses."
+                        },
+                        "js/ts.format.insertSpaceAfterOpeningAndBeforeClosingNonemptyParenthesis": {
+                            "type": "boolean",
+                            "default": false,
+                            "description": "Defines space handling after opening and before closing non-empty parenthesis."
+                        },
+                        "js/ts.format.insertSpaceAfterOpeningAndBeforeClosingNonemptyBrackets": {
+                            "type": "boolean",
+                            "default": false,
+                            "description": "Defines space handling after opening and before closing non-empty brackets."
+                        },
+                        "js/ts.format.insertSpaceAfterOpeningAndBeforeClosingNonemptyBraces": {
+                            "type": "boolean",
+                            "default": true,
+                            "description": "Defines space handling after opening and before closing non-empty braces."
+                        },
+                        "js/ts.format.insertSpaceAfterOpeningAndBeforeClosingEmptyBraces": {
+                            "type": "boolean",
+                            "default": true,
+                            "description": "Defines space handling after opening and before closing empty braces."
+                        },
+                        "js/ts.format.insertSpaceAfterOpeningAndBeforeClosingTemplateStringBraces": {
+                            "type": "boolean",
+                            "default": false,
+                            "description": "Defines space handling after opening and before closing template string braces."
+                        },
+                        "js/ts.format.insertSpaceAfterOpeningAndBeforeClosingJsxExpressionBraces": {
+                            "type": "boolean",
+                            "default": false,
+                            "description": "Defines space handling after opening and before closing JSX expression braces."
+                        },
+                        "js/ts.format.insertSpaceAfterTypeAssertion": {
+                            "type": "boolean",
+                            "default": false,
+                            "description": "Defines space handling after type assertions in TypeScript."
+                        },
+                        "js/ts.format.placeOpenBraceOnNewLineForFunctions": {
+                            "type": "boolean",
+                            "default": false,
+                            "description": "Defines whether an open brace is put onto a new line for functions or not."
+                        },
+                        "js/ts.format.placeOpenBraceOnNewLineForControlBlocks": {
+                            "type": "boolean",
+                            "default": false,
+                            "description": "Defines whether an open brace is put onto a new line for control blocks or not."
+                        },
+                        "js/ts.format.semicolons": {
+                            "type": "string",
+                            "default": "ignore",
+                            "description": "Defines handling of optional semicolons.",
+                            "enum": [
+                                "ignore",
+                                "insert",
+                                "remove"
+                            ],
+                            "enumDescriptions": [
+                                "Don't insert or remove any semicolons.",
+                                "Insert semicolons at statement ends.",
+                                "Remove unnecessary semicolons."
+                            ]
+                        },
+                        "js/ts.format.indentSwitchCase": {
+                            "type": "boolean",
+                            "default": true,
+                            "description": "Indent case clauses in switch statements. Requires using TypeScript 5.1+ in the workspace."
+                        }
+                    }
+                },
+                {
                     "title": "Emmet plugin settings (autocompletion within template blocks)",
                     "properties": {
                         "emmet.excludeLanguages": {
